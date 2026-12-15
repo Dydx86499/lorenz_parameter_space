@@ -1,0 +1,95 @@
+2026-12-14T12:32:11+08:00
+python -u experiment.py 
+hash 03cf5573e4cbb77ce080ae7a9ead9a1b9722b7a8eae30ad6771176675e60bc25 workers 24 signature ac960286c153349dc867539c997f77f0374c890ae7c88b1740549f095de435d2
+assessment
+retained                   16944
+possible_long_transient       54
+unresolved                    27
+inconclusive_check            10
+disagreement                   6
+Name: count, dtype: int64 [1517 8088 7339]
+1 block5 0 reg 1
+2 block1 0 reg 4
+3 block1 1 reg 16
+4 block1 2 reg 16
+5 block1 3 reg 16
+6 block1 4 reg 1
+7 block2 0 reg 1
+8 block2 1 reg 4
+9 block2 2 reg 4
+10 block2 3 reg 4
+11 block2 4 reg 1
+12 block5 3 reg 1
+13 random 3 reg 1
+14 random 2 reg 1
+15 random 4 reg 1
+16 random 0 reg 1
+17 block5 2 reg 1
+18 random 1 reg 1
+19 block5 4 reg 1
+20 block5 1 reg 1
+21 random 1 rf 4
+22 random 0 rf 1
+23 random 2 rf 1
+24 random 3 rf 4
+25 random 0 svm 0.1
+26 random 3 svm 0.1
+27 random 2 svm 0.1
+28 block1 1 svm 2.0
+29 block1 4 svm 2.0
+30 block1 0 svm 0.5
+31 random 1 svm 0.1
+32 block1 2 svm 2.0
+33 block1 3 svm 2.0
+34 block2 0 svm 2.0
+35 block2 1 svm 2.0
+36 block5 0 svm 2.0
+37 block1 0 rf 16
+38 block1 1 rf 4
+39 random 4 rf 4
+40 block2 2 svm 2.0
+41 block1 2 rf 16
+42 block2 0 rf 1
+43 block1 3 rf 16
+44 block1 4 rf 16
+45 block2 4 svm 2.0
+46 block5 0 rf 16
+47 block2 1 rf 16
+48 block2 3 svm 2.0
+49 block2 2 rf 1
+50 block2 3 rf 16
+51 block2 4 rf 1
+52 block5 3 svm 2.0
+53 block5 2 svm 2.0
+54 block5 1 rf 16
+55 block5 1 svm 2.0
+56 block5 4 svm 2.0
+57 block5 2 rf 16
+58 block5 3 rf 16
+59 block5 4 rf 1
+60 random 4 svm 0.1
+outer completed, fitting final models
+final {'reg': 1, 'svm': 2.0, 'rf': 1} fits 828
+	Command being timed: "python -u experiment.py"
+	User time (seconds): 1356.52
+	System time (seconds): 7.97
+	Percent of CPU this job got: 1178%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:55.82
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 590324
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3755739
+	Voluntary context switches: 527
+	Involuntary context switches: 2802
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 187160
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

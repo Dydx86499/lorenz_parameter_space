@@ -1,0 +1,45 @@
+source_sha256: 03cf5573e4cbb77ce080ae7a9ead9a1b9722b7a8eae30ad6771176675e60bc25
+seed: 20261213
+folds: 5
+widths: [1, 2, 5]
+main_width: 2
+buffer: 0.1
+rf_trees: 160
+rf_leaves: [1, 4, 16]
+svm_c: 10
+svm_scales: [0.1, 0.5, 2.0]
+svm_cache_mb: 400
+workers: 24
+new_points:
+  regular: [0.2475, 0.5, 700]
+  local: [98.0225, 0.05, 80]
+steps: [0.0025, 0.00125]
+transient: 400.0
+measurement: 960.0
+risk: [23.79,24.06]
+b: 2.6666666666666665
+initial_state: [1.0, 1.0, 1.0]
+grid:
+  sigma: 10.0
+  ranges: [[0,350,0.05],[13,15,0.005],[20,25,0.005],[98,102,0.001],[145,167,0.005],[210,215,0.005]]
+  sample_interval: 0.05
+  renormalization_interval: 0.1
+criteria:
+  equilibrium_distance: 1.0e-4
+  equilibrium_speed: 2.0e-4
+  equilibrium_decay: 1.0e-6
+  period_max_peaks: 48
+  period_repeats: 7
+  period_score: 1.5e-3
+  period_min_amplitude: 0.002
+  neutral_exponent: 0.012
+  chaos_min_peaks: 30
+  equilibrium_samples: 25
+  scale_fraction: 0.01
+  scale_floor: 1.0e-12
+  chaos_score: 0.003
+  chaos_exponent: 0.025
+  chaos_block_min: 0.008
+  chaos_peak_variation: 0.01
+  lyapunov_blocks: 4
+extended: {step: 0.0025, transient: 1200.0, measurement: 4800.0}

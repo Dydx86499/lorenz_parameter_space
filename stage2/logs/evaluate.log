@@ -1,0 +1,62 @@
+2026-12-14T12:34:07+08:00
+python -u evaluate.py 
+window 99.525 100.794
+status   unresolved  verified
+scheme                       
+local             1        79
+regular           0       700
+ scheme subset   model     n  correct  accuracy  macro_classes  macro_f1  periods  found  missed  false_alarm
+ block1    all nearest 16944    15334   0.90498              3   0.93016     8088   7388     700          910
+ block1    all      rf 16944    15444   0.91147              3   0.93502     8088   7339     749          751
+ block1    all     svm 16944    14812   0.87417              3   0.90621     8088   7645     443         1688
+ block2    all nearest 16944    15081   0.89005              3   0.91946     8088   6621    1467          396
+ block2    all      rf 16944    15043   0.88781              3   0.91780     8088   6583    1505          396
+ block2    all     svm 16944    14860   0.87701              3   0.90951     8088   6267    1821          261
+ block5    all nearest 16944    14617   0.86267              3   0.88343     8088   6424    1664          474
+ block5    all      rf 16944    14666   0.86556              3   0.88555     8088   6399    1689          400
+ block5    all     svm 16944    14577   0.86030              3   0.88715     8088   6383    1705          541
+ random    all nearest 16944    16829   0.99321              3   0.99502     8088   8038      50           65
+ random    all      rf 16944    16826   0.99304              3   0.99489     8088   8009      79           39
+ random    all     svm 16944    16798   0.99138              3   0.99368     8088   7979     109           37
+regular    all nearest   700      697   0.99571              3   0.99693      325    323       2            1
+regular    all      rf   700      697   0.99571              3   0.99693      325    323       2            1
+regular    all     svm   700      689   0.98429              3   0.98875      325    315      10            1
+  local    all nearest    79       79   1.00000              2   1.00000       28     28       0            0
+  local    all      rf    79       79   1.00000              2   1.00000       28     28       0            0
+  local    all     svm    79       76   0.96203              2   0.95741       28     25       3            0
+ scheme subset  model     n      sd     mae    rmse      r2
+ block1    all linear 16944 0.70799 0.09342 0.19597 0.92338
+ block1    all    reg 16944 0.70799 0.09093 0.23532 0.88953
+ block2    all linear 16944 0.70799 0.21682 0.44500 0.60494
+ block2    all    reg 16944 0.70799 0.23832 0.47418 0.55142
+ block5    all linear 16944 0.70799 0.25008 0.52911 0.44148
+ block5    all    reg 16944 0.70799 0.26981 0.56827 0.35576
+ random    all linear 16944 0.70799 0.02190 0.08027 0.98715
+ random    all    reg 16944 0.70799 0.02182 0.08049 0.98708
+regular    all linear   700 0.81012 0.01935 0.07094 0.99233
+regular    all    reg   700 0.81012 0.02312 0.08737 0.98837
+  local    all linear    79 0.66357 0.02158 0.03637 0.99700
+  local    all    reg    79 0.66357 0.02139 0.03637 0.99700
+	Command being timed: "python -u evaluate.py"
+	User time (seconds): 2.43
+	System time (seconds): 0.37
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.81
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 674172
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 208156
+	Voluntary context switches: 2
+	Involuntary context switches: 42
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
