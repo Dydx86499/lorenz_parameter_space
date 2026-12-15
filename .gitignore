@@ -1,0 +1,10 @@
+# Rebuildable numerical, rendering and test caches
+/.mpl/
+cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+# TeX scratch files. Keep the logs referenced in the checksums.
+*.aux
+*.out
+*.synctex.gz
