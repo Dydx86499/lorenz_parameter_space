@@ -1,0 +1,61 @@
+2026-12-14T13:41:49+08:00
+python -u timer.py 
+{'source_sha256': '76fdd4ddf1ba83eec12dbd39344c192c34e5085c871a7ebe68a5435d84f66618', 'seed': 20261213, 'folds': 5, 'block_width': [1.25, 25], 'center': [10, 100], 'guard': [0.5, 5], 'boundary': [0.25, 1], 'window': [[9, 11], [93, 107]], 'scale': [10, 350], 'workers': 52, 'cache_mb': 5120, 'pilot_size': 20000, 'models': {'svm': {'C': 10, 'gamma': [1, 10, 50]}, 'rf': {'trees': 160, 'leaves': [1, 8]}, 'reg': {'trees': 160, 'leaves': [1, 8]}}, 'weights': ['uniform', 'balanced'], 'independent': {'global': [[6.125, 0.5, 20], [2.5, 5, 70]], 'window': [[9.025, 0.1, 20], [93.175, 0.35, 40]]}, 'steps': [0.0025, 0.00125], 'transient': 400.0, 'measurement': 960.0, 'long': {'step': 0.0025, 'transient': 1200.0, 'measurement': 4800.0}}
+assessment
+single            238272
+checked            48102
+insufficient         378
+conflict             223
+critical              41
+long_transient        18
+stage1_hold            7
+Name: count, dtype: int64 group
+global    1400
+window     800
+Name: count, dtype: int64
+random 0 229099 57275 [171824, 171824, 171824, 171825]
+random 1 229099 57275 [171824, 171824, 171824, 171825]
+random 2 229099 57275 [171824, 171824, 171824, 171825]
+random 3 229099 57275 [171824, 171824, 171824, 171825]
+random 4 229100 57274 [171825, 171825, 171825, 171825]
+spatial 0 141968 57099 [79753, 56626, 56426, 80095]
+spatial 1 140905 57617 [79753, 79154, 56184, 56889]
+spatial 2 140863 57409 [56626, 79154, 79275, 56864]
+spatial 3 140891 57581 [56426, 56184, 79275, 80076]
+spatial 4 142570 56668 [80095, 56889, 56864, 80076]
+model  value   weight     n    q    fit_s  predict_s  support  pid  rss_kib
+  svm      1  uniform 20000 4773 4.603665   0.888709     4392   26   556308
+  svm     10  uniform 20000 4773 4.229175   0.611197     3004   27   442616
+  svm     50  uniform 20000 4773 5.507097   1.084274     5299   28   470488
+  svm      1 balanced 20000 4773 4.937446   1.037785     4960   29   599212
+  svm     10 balanced 20000 4773 4.172895   0.651619     3223   30   479636
+  svm     50 balanced 20000 4773 5.671399   1.139108     5572   31   511212
+   rf      1  uniform 20000 4773 1.827198   0.036118        0   32   169832
+   rf      8  uniform 20000 4773 1.710556   0.034182        0   33   158552
+   rf      1 balanced 20000 4773 4.595684   0.032322        0   34   171844
+   rf      8 balanced 20000 4773 1.754666   0.031811        0   35   158560
+  reg      1  uniform 20000 4773 5.320577   0.114705        0   36   432968
+  reg      8  uniform 20000 4773 3.639897   0.058457        0   37   172872
+	Command being timed: "python -u timer.py"
+	User time (seconds): 54.39
+	System time (seconds): 1.94
+	Percent of CPU this job got: 612%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 599212
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 947795
+	Voluntary context switches: 282
+	Involuntary context switches: 176
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

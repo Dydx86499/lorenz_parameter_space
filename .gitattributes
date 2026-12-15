@@ -1,0 +1,8 @@
+stage1/results/maxima.npz filter=lfs diff=lfs merge=lfs -text
+stage2/models/reg.joblib filter=lfs diff=lfs merge=lfs -text
+stage3/results/initial.csv filter=lfs diff=lfs merge=lfs -text
+stage3/results/reviewed.csv filter=lfs diff=lfs merge=lfs -text
+stage4/models/reg.joblib filter=lfs diff=lfs merge=lfs -text
+stage4/results/diagnostics.csv filter=lfs diff=lfs merge=lfs -text
+stage4/results/membership.csv filter=lfs diff=lfs merge=lfs -text
+stage4/results/oof.csv filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,69 @@
+2026-12-14T13:18:31+08:00
+python -u sweep.py 
+workers 60
+initial 287041 c54bc5b845fc2e1feb86aab0ef0b4f6c0a4308546da4deef5b1bd2fbe44b065c
+initial 8192 2.57
+initial 16384 4.56
+initial 24576 6.28
+initial 32768 7.91
+initial 40960 9.51
+initial 49152 11.1
+initial 57344 12.8
+initial 65536 14.51
+initial 73728 16.43
+initial 81920 18.2
+initial 90112 19.96
+initial 98304 21.82
+initial 106496 23.64
+initial 114688 25.5
+initial 122880 27.43
+initial 131072 29.59
+initial 139264 31.49
+initial 147456 33.22
+initial 155648 35.04
+initial 163840 37.3
+initial 172032 39.43
+initial 180224 41.7
+initial 188416 43.84
+initial 196608 45.82
+initial 204800 47.88
+initial 212992 49.89
+initial 221184 52.03
+initial 229376 54.09
+initial 237568 56.16
+initial 245760 58.15
+initial 253952 60.04
+initial 262144 62.14
+initial 270336 64.07
+initial 278528 65.99
+initial 286720 67.9
+initial 287041 68.05
+class_label
+2.0    159019
+1.0    106992
+0.0     20277
+NaN       753
+Name: count, dtype: int64
+	Command being timed: "python -u sweep.py"
+	User time (seconds): 3252.63
+	System time (seconds): 8.67
+	Percent of CPU this job got: 4319%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:15.50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 469272
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 911512
+	Voluntary context switches: 523068
+	Involuntary context switches: 7964
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 454424
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

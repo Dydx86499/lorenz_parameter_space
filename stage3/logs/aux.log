@@ -1,0 +1,46 @@
+2026-12-14T13:19:05+08:00
+python -u aux.py 
+starts 455 65 26
+confirmed  -1.0   1.0   2.0
+r                          
+100           4    90   107
+350           0   146    55
+ sigma   r        l1        l2         l3    sum_error  error_initial   error_fine
+     6  28  0.798901 -0.000813 -10.464754 3.443024e-12   4.907753e-07 1.904785e-09
+     6 100  1.204529 -0.000682 -10.870513 1.189226e-11   1.591627e-05 6.187617e-08
+     6 350 -0.002649 -4.830439  -4.833578 8.273338e-11   8.905509e-04 1.674156e-06
+     8  28  0.874675 -0.000167 -12.541175 1.390221e-11   6.790435e-07 2.611073e-09
+     8 100  1.088529  0.000409 -12.755605 3.392264e-11   2.107974e-05 7.807319e-08
+     8 350 -0.003797 -5.830157  -5.832713 1.052221e-10   1.206420e-03 2.426589e-06
+    10  28  0.915414 -0.002512 -14.579568 4.388534e-11   9.551461e-07 3.688191e-09
+    10 100 -0.001775 -0.026997 -13.637894 3.081535e-12   3.092386e-05 1.227088e-07
+    10 350 -0.000445 -0.731022 -12.935199 1.396656e-10   1.704403e-03 3.324976e-06
+    12  28  0.913087  0.002736 -16.582490 8.655343e-11   1.076311e-06 4.193819e-09
+    12 100  1.916760 -0.000875 -17.582551 2.955991e-11   4.881261e-05 1.870916e-07
+    12 350  0.000710 -3.848474 -11.818903 1.165019e-10   1.613583e-03 2.764378e-06
+    16  28  0.917788  0.000819 -20.585273 1.648517e-10   1.606322e-06 6.185566e-09
+    16 100  2.308259 -0.004275 -21.970650 3.577805e-11   5.069215e-05 1.772449e-07
+    16 350  3.706500 -0.000936 -23.372230 7.514478e-11   3.065717e-03 7.826943e-06
+	Command being timed: "python -u aux.py"
+	User time (seconds): 392.80
+	System time (seconds): 2.44
+	Percent of CPU this job got: 1043%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:37.86
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 244108
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1089923
+	Voluntary context switches: 7997
+	Involuntary context switches: 1054
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8376
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

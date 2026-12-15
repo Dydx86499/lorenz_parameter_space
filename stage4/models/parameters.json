@@ -1,0 +1,14 @@
+{
+  "reg": [
+    8,
+    "uniform"
+  ],
+  "rf": [
+    8,
+    "balanced"
+  ],
+  "svm": [
+    1,
+    "uniform"
+  ]
+}

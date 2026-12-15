@@ -1,0 +1,18 @@
+Title:           加热越强，运动越乱吗？洛伦兹系统单参数实验
+Creator:         LaTeX with hyperref
+Producer:        xdvipdfmx (20220710)
+CreationDate:    Mon Dec 14 12:21:18 2026 CST
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           20
+Encrypted:       no
+Page size:       595.28 x 841.89 pts (A4)
+Page rot:        0
+File size:       3234625 bytes
+Optimized:       no
+PDF version:     1.5

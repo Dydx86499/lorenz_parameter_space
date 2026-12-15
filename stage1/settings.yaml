@@ -1,0 +1,63 @@
+b: 2.6666666666666665
+initial_state: [1.0, 1.0, 1.0]
+grid:
+  sigma: 10.0
+  ranges: [[0,350,0.05],[13,15,0.005],[20,25,0.005],[98,102,0.001],[145,167,0.005],[210,215,0.005]]
+integrator:
+  step: 0.005
+  transient: 160.0
+  measurement: 480.0
+  sample_interval: 0.05
+  renormalization_interval: 0.1
+  retries:
+    - {step: 0.0025, transient: 400.0, measurement: 960.0}
+    - {step: 0.00125, transient: 800.0, measurement: 1600.0}
+criteria:
+  equilibrium_distance: 1.0e-4
+  equilibrium_speed: 2.0e-4
+  equilibrium_decay: 1.0e-6
+  period_max_peaks: 48
+  period_repeats: 7
+  period_score: 1.5e-3
+  period_min_amplitude: 0.002
+  neutral_exponent: 0.012
+  chaos_min_peaks: 30
+  equilibrium_samples: 25
+  scale_fraction: 0.01
+  scale_floor: 1.0e-12
+  chaos_score: 0.003
+  chaos_exponent: 0.025
+  chaos_block_min: 0.008
+  chaos_peak_variation: 0.01
+  lyapunov_blocks: 4
+spectrum:
+  measurement_time: 2000
+  transient_time: 100
+  qr_interval: 0.1
+  method: DOP853
+  rtol: 1.0e-10
+  atol: 1.0e-12
+  max_step: 0.1
+workers: 32
+benchmarks: [0.5,28,350]
+checkpoints: [500,1000,2000]
+sensitivity_qr:
+  half_interval: {qr_interval: 0.05}
+  tighter: {rtol: 1.0e-11, atol: 1.0e-13}
+risk: [23.79,24.06]
+extended: {step: 0.0025, transient: 1200.0, measurement: 4800.0}
+edge: {step: 0.00125, transient: 400.0, measurement: 960.0}
+long:
+  ticks100: [2300,2410]
+  steps: [0.005,0.0025]
+  transient: 2000.0
+  measurement: 10000.0
+examples: [0.5,1,10,13.926,21,24.06,24.4,24.74,28,99.75,100,145,148,150,155,160,165,166,166.3,212,214.4,313,350]
+other_checks: [0,0.9,1.1,13.92,13.93,23,24,24.05,24.07,24.2,24.7,24.73,24.75,25,50,98,99.52,99.53,100.79,100.8,102,146,147,149,151,152,153,154,156,158,162,164,166.1,166.2,167,200,210,214,214.5,215,240,260,280,300,312.9,313.1,320,340]
+initial_cases: [21.0,23.0,23.8,24.0,24.04,24.05,24.06,24.07,24.08,24.1,24.15,24.4,24.6,24.73,24.74,24.8,25.0]
+initial_run: {step: 0.0025, transient: 800.0, measurement: 1600.0}
+steps166: [0.005,0.0025,0.00125,0.000625]
+rhythm: {near: 0.025, far: 0.2, run: 8}
+search21: {min_switch: 8, min_rate: 0.25, take: 40, controls: [[6,6,18],[8,8,20],[-7,-7,19]]}
+shoot: {deltas: [0.0001,0.000001], levels: [1.0,0.5,0.1], bracket: [13.926,13.927]}
+scaled: {initial: [0.5,1,0], finite: [350,1.0e+4,1.0e+6,1.0e+8,1.0e+10]}

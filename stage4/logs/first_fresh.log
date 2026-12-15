@@ -1,0 +1,50 @@
+2026-12-14T13:43:51+08:00
+python -u fresh.py 
+integrations 400
+integrations 800
+integrations 1200
+integrations 1600
+integrations 2000
+integrations 2400
+integrations 2800
+integrations 3200
+integrations 3600
+integrations 4000
+integrations 4400
+status  unresolved  verified
+group                       
+global           1      1399
+window           1       799
+label   -1.0   0.0   1.0   2.0
+group                         
+global     1   100   543   756
+window     1     0    80   719
+ sigma       r  group  long_label  long_exponent                                       long_reason  long_run  coarse_label  fine_label  coarse_exponent  exponent                                     coarse_reason                                             fine_reason  risk     status  label  lag
+ 6.125  27.500 global         2.0       0.797883 positive_exponent_in_all_blocks_and_no_recurrence      True           2.0         2.0         0.795374  0.799800 positive_exponent_in_all_blocks_and_no_recurrence       positive_exponent_in_all_blocks_and_no_recurrence False   verified    2.0  NaN
+ 6.625  27.500 global         2.0       0.820583 positive_exponent_in_all_blocks_and_no_recurrence      True           2.0         2.0         0.825944  0.824315 positive_exponent_in_all_blocks_and_no_recurrence       positive_exponent_in_all_blocks_and_no_recurrence False   verified    2.0  NaN
+14.125 242.500 global         NaN            NaN                                               NaN     False           1.0         NaN        -0.001022  0.185541               repeated_full_peak_state_and_period recurrence_without_finite_amplitude_or_neutral_exponent False unresolved    NaN  NaN
+15.625  27.500 global         2.0       0.904998 positive_exponent_in_all_blocks_and_no_recurrence      True           2.0         2.0         0.924079  0.905918 positive_exponent_in_all_blocks_and_no_recurrence       positive_exponent_in_all_blocks_and_no_recurrence False   verified    2.0  NaN
+10.725 103.675 window         NaN            NaN                                               NaN     False           NaN         NaN         0.097268  0.092969            weak_or_inconsistent_positive_exponent recurrence_without_finite_amplitude_or_neutral_exponent False unresolved    NaN  NaN
+	Command being timed: "python -u fresh.py"
+	User time (seconds): 214.41
+	System time (seconds): 1.14
+	Percent of CPU this job got: 1470%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.65
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 312040
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 219746
+	Voluntary context switches: 10859
+	Involuntary context switches: 387
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8088
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

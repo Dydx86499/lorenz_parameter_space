@@ -1,0 +1,58 @@
+2026-12-14T13:19:47+08:00
+python -u verify.py 
+edge             47425
+weak               712
+subcritical       1053
+complex_cycle     2996
+anchor              15
+near_hopf          171
+control            150
+verify           48708
+critical            41
+early               82
+uncertain_low       57
+fixed               41
+extended           178
+dtype: int64
+verification 48708 c54bc5b845fc2e1feb86aab0ef0b4f6c0a4308546da4deef5b1bd2fbe44b065c
+verification 4096 3.75
+verification 8192 6.45
+verification 12288 9.24
+verification 16384 11.6
+verification 20480 13.89
+verification 24576 16.17
+verification 28672 18.84
+verification 32768 21.44
+verification 36864 23.9
+verification 40960 26.48
+verification 45056 29.03
+verification 48708 31.77
+third 1072 c54bc5b845fc2e1feb86aab0ef0b4f6c0a4308546da4deef5b1bd2fbe44b065c
+third 1024 1.75
+third 1072 1.9
+extended 356 c54bc5b845fc2e1feb86aab0ef0b4f6c0a4308546da4deef5b1bd2fbe44b065c
+extended 200 0.74
+extended 356 1.33
+	Command being timed: "python -u verify.py"
+	User time (seconds): 1861.08
+	System time (seconds): 7.82
+	Percent of CPU this job got: 4545%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:41.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 479012
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 1116777
+	Voluntary context switches: 276606
+	Involuntary context switches: 3840
+	Swaps: 0
+	File system inputs: 592
+	File system outputs: 130672
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

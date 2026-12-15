@@ -1,0 +1,23 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+GJNZMH+NotoSerifCJKjp-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      4  0
+JEUUCB+LMRoman10-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes      6  0
+KBMRMV+NotoSerifCJKjp-Bold-Identity-H CID Type 0C       Identity-H       yes yes yes      8  0
+EFBYXU+LMRoman12-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes     10  0
+PLRUPB+CMMI12                        Type 1C           Builtin          yes yes yes     12  0
+INILGU+CMR12                         Type 1C           Builtin          yes yes yes     13  0
+SJQPMY+LMRoman10-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes     16  0
+CPVJIF+CMR10                         Type 1C           Builtin          yes yes yes     18  0
+AAKWTQ+CMMI10                        Type 1C           Builtin          yes yes yes     19  0
+USDFTD+LMRoman12-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes     20  0
+WMWQZZ+CMSY10                        Type 1C           Builtin          yes yes no      26  0
+ONXOLP+CMR8                          Type 1C           Builtin          yes yes yes     27  0
+KHIXID+CMEX10                        Type 1C           Builtin          yes yes no      28  0
+XMISQV+CMMI8                         Type 1C           Builtin          yes yes yes     29  0
+KVRAAF+LMMono12-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     30  0
+GYBGRJ+LMSans8-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes     38  0
+TUNVYA+CMR6                          Type 1C           Builtin          yes yes yes     40  0
+RSZWXU+CMSY8                         Type 1C           Builtin          yes yes yes     41  0
+JQACKI+CMR7                          Type 1C           Builtin          yes yes yes     53  0
+AJLPRO+LMRoman8-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     81  0
+MGYJLO+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     94  0

@@ -1,0 +1,87 @@
+2026-12-14T20:19:06+08:00
+python -u evaluate.py 
+ scheme subset   model      n  correct  accuracy  macro_classes  macro_f1  periods  found  missed  false_alarm
+ random    all nearest 286374   283254  0.989105              3  0.991641   107093 105587    1506         1579
+ random    all      rf 286374   283406  0.989636              3  0.991953   107093 104902    2191          732
+ random    all     svm 286374   279283  0.975239              3  0.981019   107093 100478    6615          427
+ random   edge nearest 118984   115864  0.973778              3  0.965685    22697  21191    1506         1579
+ random   edge      rf 118984   116016  0.975055              3  0.964563    22697  20506    2191          732
+ random   edge     svm 118984   111893  0.940404              3  0.919338    22697  16082    6615          427
+ random  other nearest 167390   167390  1.000000              3  1.000000    84396  84396       0            0
+ random  other      rf 167390   167390  1.000000              3  1.000000    84396  84396       0            0
+ random  other     svm 167390   167390  1.000000              3  1.000000    84396  84396       0            0
+ random   zoom nearest   2522     2460  0.975416              2  0.929152      242    211      31           31
+ random   zoom      rf   2522     2458  0.974623              2  0.924919      242    203      39           25
+ random   zoom     svm   2522     2280  0.904044              2  0.474802      242      0     242            0
+ random  three nearest     63       63  1.000000              1  1.000000       63     63       0            0
+ random  three      rf     63       62  0.984127              1  0.992000       63     62       1            0
+ random  three     svm     63        0  0.000000              1  0.000000       63      0      63            0
+spatial    all nearest 286374   251275  0.877436              3  0.903951   107093  90260   16833        17555
+spatial    all      rf 286374   251515  0.878275              3  0.904997   107093  89313   17780        16473
+spatial    all     svm 286374   254690  0.889361              3  0.912440   107093  87568   19525        11560
+spatial   edge nearest 118984    90105  0.757287              3  0.643156    22697   9604   13093        15153
+spatial   edge      rf 118984    90364  0.759463              3  0.655791    22697   9103   13594        14501
+spatial   edge     svm 118984    93601  0.786669              3  0.680155    22697   8056   14641        10284
+spatial  other nearest 167390   161170  0.962841              3  0.970967    84396  80656    3740         2402
+spatial  other      rf 167390   161151  0.962728              3  0.970905    84396  80210    4186         1972
+spatial  other     svm 167390   161089  0.962357              3  0.970290    84396  79512    4884         1276
+spatial   zoom nearest   2522     2280  0.904044              2  0.474802      242      0     242            0
+spatial   zoom      rf   2522     2280  0.904044              2  0.474802      242      0     242            0
+spatial   zoom     svm   2522     2280  0.904044              2  0.474802      242      0     242            0
+spatial  three nearest     63        0  0.000000              1  0.000000       63      0      63            0
+spatial  three      rf     63        0  0.000000              1  0.000000       63      0      63            0
+spatial  three     svm     63        0  0.000000              1  0.000000       63      0      63            0
+ global    all nearest   1399     1295  0.925661              3  0.945064      543    488      55           49
+ global    all      rf   1399     1303  0.931380              3  0.949179      543    488      55           41
+ global    all     svm   1399     1303  0.931380              3  0.948313      543    461      82           14
+ window    all nearest    799      689  0.862328              2  0.630267       80     28      52           58
+ window    all      rf    799      704  0.881101              2  0.639723       80     25      55           40
+ window    all     svm    799      719  0.899875              2  0.473650       80      0      80            0
+ scheme subset model      n       sd      mae     rmse            r2
+ random    all   idw 286374 1.117157 0.035542 0.133380  9.857450e-01
+ random    all   reg 286374 1.117157 0.037560 0.140699  9.841380e-01
+ random   edge   idw 118984 0.989888 0.068529 0.203811  9.576080e-01
+ random   edge   reg 118984 0.989888 0.073584 0.215371  9.526630e-01
+ random  other   idw 167390 1.063627 0.012094 0.030150  9.991960e-01
+ random  other   reg 167390 1.063627 0.011954 0.029945  9.992070e-01
+ random   zoom   idw   2522 0.515601 0.064897 0.161352  9.020690e-01
+ random   zoom   reg   2522 0.515601 0.069335 0.168914  8.926750e-01
+ random  three   idw     63 0.000899 0.036645 0.118583 -1.739846e+04
+ random  three   reg     63 0.000899 0.073052 0.189664 -4.450898e+04
+spatial    all   idw 286374 1.117157 0.371067 0.722224  5.820580e-01
+spatial    all   reg 286374 1.117157 0.376682 0.758329  5.392260e-01
+spatial   edge   idw 118984 0.989888 0.614829 0.985350  9.149000e-03
+spatial   edge   reg 118984 0.989888 0.650114 0.988606  2.589000e-03
+spatial  other   idw 167390 1.063627 0.197797 0.449702  8.212400e-01
+spatial  other   reg 167390 1.063627 0.182321 0.537695  7.444400e-01
+spatial   zoom   idw   2522 0.515601 0.299575 0.550859 -1.414400e-01
+spatial   zoom   reg   2522 0.515601 0.287225 0.544839 -1.166300e-01
+spatial  three   idw     63 0.000899 1.490198 1.491090 -2.751034e+06
+spatial  three   reg     63 0.000899 1.491182 1.492397 -2.755860e+06
+ global    all   idw   1399 1.101874 0.177075 0.482725  8.080730e-01
+ global    all   reg   1399 1.101874 0.195722 0.521478  7.760210e-01
+ window    all   idw    799 0.520788 0.267530 0.511256  3.627100e-02
+ window    all   reg    799 0.520788 0.259658 0.503741  6.439400e-02
+	Command being timed: "python -u evaluate.py"
+	User time (seconds): 16.01
+	System time (seconds): 1.05
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:17.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1082636
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 405028
+	Voluntary context switches: 38
+	Involuntary context switches: 79
+	Swaps: 0
+	File system inputs: 16
+	File system outputs: 228304
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

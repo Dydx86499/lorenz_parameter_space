@@ -1,0 +1,59 @@
+2026-12-14T13:21:18+08:00
+python -u analyze.py 
+overlap reason_for_difference
+same                     5766
+different_measurement    1230
+stage3_conflict             4
+stage3_insufficient         1
+Name: count, dtype: int64 0.0 1.2780218519397333
+integrations 337177 lag conflicts 52 subcritical 1024
+assessment
+single            238272
+checked            48102
+insufficient         378
+conflict             223
+critical              41
+long_transient        18
+stage1_hold            7
+Name: count, dtype: int64 reviewed_label
+2.0    158948
+1.0    107093
+0.0     20333
+NaN       667
+Name: count, dtype: int64
+label2  -1.0   0.0    1.0    2.0
+label1                          
+-1.0     258    56    252    146
+ 0.0       0   262      0      0
+ 1.0      60     0  19394    105
+ 2.0     106     6     83  27980
+label2  0.0  1.0  2.0
+label1               
+0.0      50    0    0
+1.0       0   50    0
+2.0       0    0   50
+[{'category': 'eq', 'n': 20333, 'grid_ratio': 0.07083657038541533, 'area': 247.24375, 'area_ratio': 0.07064107142857143}, {'category': 'periodic', 'n': 107093, 'grid_ratio': 0.3730930424573493, 'area': 1301.190625, 'area_ratio': 0.37176875}, {'category': 'chaotic', 'n': 158948, 'grid_ratio': 0.5537466773039391, 'area': 1943.4281250000001, 'area_ratio': 0.5552651785714287}, {'category': 'unresolved', 'n': 667, 'grid_ratio': 0.002323709853296219, 'area': 8.137500000000001, 'area_ratio': 0.0023250000000000002}]
+cuts 6 benchmarks 15
+	Command being timed: "python -u analyze.py"
+	User time (seconds): 12.93
+	System time (seconds): 0.95
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.90
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 821020
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 391407
+	Voluntary context switches: 46
+	Involuntary context switches: 135
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 370288
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

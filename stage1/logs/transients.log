@@ -1,0 +1,44 @@
+2026-12-14T12:09:41+08:00
+python -u transients.py
+      x   y   z   n  ...   block_1   block_2   block_3   block_4
+140   6 -12  10  25  ...  0.671401  1.065624  0.681589  0.467735
+222  10 -20  30  22  ...  1.116504  0.572075  0.648717  1.075953
+2     0 -20  30  21  ...  0.661073  0.703589  0.801067  0.767351
+42    0  20  30  21  ...  0.661073  0.703589  0.801067  0.767351
+227  10 -16  40  21  ...  0.958395  0.872546  0.327098  0.205955
+292  12   8  10  21  ...  0.628563  0.787388  0.903067  0.616398
+76    2  12  10  20  ...  0.834595  0.618442  0.799736  0.110991
+108   4   0  10  20  ...  0.613574  0.649530  0.738064  0.701918
+193   8  -4  20  20  ...  0.560660  0.753578  0.594045  0.267295
+144   6  -8  10  19  ...  0.816492  0.606766  0.219766 -0.087185
+164   6  12  10  19  ...  0.944005  0.907168  0.447380  0.024547
+361  16 -12  20  19  ...  0.706573  0.755920  0.645061  0.093295
+
+[12 rows x 33 columns]
+long 72
+long 144
+long 216
+long 222
+	Command being timed: "python -u transients.py"
+	User time (seconds): 1125.73
+	System time (seconds): 2.38
+	Percent of CPU this job got: 1453%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:17.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 265568
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1306672
+	Voluntary context switches: 1143
+	Involuntary context switches: 1992
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 7240
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

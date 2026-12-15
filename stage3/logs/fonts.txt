@@ -1,0 +1,23 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+APGLUT+NotoSerifCJKjp-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      4  0
+GDYENU+LMRoman10-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes      6  0
+AREADL+NotoSerifCJKjp-Bold-Identity-H CID Type 0C       Identity-H       yes yes yes      8  0
+CADQFN+LMRoman12-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes     10  0
+DZORLN+CMMI12                        Type 1C           Builtin          yes yes yes     12  0
+QGITBO+CMR12                         Type 1C           Builtin          yes yes yes     13  0
+KOUORB+LMRoman10-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes     16  0
+CHRNVQ+CMMI10                        Type 1C           Builtin          yes yes yes     18  0
+HANTDW+CMR10                         Type 1C           Builtin          yes yes yes     19  0
+KZKEBV+LMRoman12-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes     20  0
+ZVSLTW+CMSY10                        Type 1C           Builtin          yes yes yes     26  0
+MILJLA+CMSY8                         Type 1C           Builtin          yes yes yes     27  0
+KAZDSG+CMMI8                         Type 1C           Builtin          yes yes yes     28  0
+XFJNXR+CMR8                          Type 1C           Builtin          yes yes yes     29  0
+KVQCMJ+CMEX10                        Type 1C           Builtin          yes yes no      30  0
+LZLNAJ+CMR6                          Type 1C           Builtin          yes yes yes     31  0
+MGIUIX+LMRoman8-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     40  0
+XGDTXW+CMMI7                         Type 1C           Builtin          yes yes yes     45  0
+PDRBGO+CMR7                          Type 1C           Builtin          yes yes yes     72  0
+IPZMBB+CMSY7                         Type 1C           Builtin          yes yes yes     73  0
+TCMKXY+LMMono12-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     80  0

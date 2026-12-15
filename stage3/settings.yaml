@@ -1,0 +1,128 @@
+b: 2.6666666666666665
+initial_state:
+- 1.0
+- 1.0
+- 1.0
+integrator:
+  step: 0.005
+  transient: 160.0
+  measurement: 480.0
+  sample_interval: 0.05
+  renormalization_interval: 0.1
+  retries:
+  - step: 0.0025
+    transient: 400.0
+    measurement: 960.0
+  - step: 0.00125
+    transient: 800.0
+    measurement: 1600.0
+criteria:
+  equilibrium_distance: 0.0001
+  equilibrium_speed: 0.0002
+  equilibrium_decay: 1.0e-06
+  period_max_peaks: 48
+  period_repeats: 7
+  period_score: 0.0015
+  period_min_amplitude: 0.002
+  neutral_exponent: 0.012
+  chaos_min_peaks: 30
+  equilibrium_samples: 25
+  scale_fraction: 0.01
+  scale_floor: 1.0e-12
+  chaos_score: 0.003
+  chaos_exponent: 0.025
+  chaos_block_min: 0.008
+  chaos_peak_variation: 0.01
+  lyapunov_blocks: 4
+spectrum:
+  measurement_time: 500.0
+  transient_time: 200.0
+  qr_interval: 0.1
+  method: DOP853
+  rtol: 1.0e-10
+  atol: 1.0e-12
+  max_step: 0.1
+risk:
+- 23.79
+- 24.06
+verification:
+  step: 0.0025
+  transient: 400.0
+  measurement: 960.0
+long:
+  step: 0.0025
+  transient: 1200.0
+  measurement: 4800.0
+audit_seed: 20261213
+audit_per_class: 50
+validation_sigmas:
+- 6
+- 8
+- 10
+- 12
+- 16
+validation_r:
+- 28
+- 100
+- 350
+aux_sigmas:
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+aux_r:
+- 24.4
+- 28
+- 100
+- 350
+aux_offsets:
+- -0.6
+- -0.3
+fine_cuts:
+- - 100
+  - 9.9
+  - 10.1
+  - 0.001
+- - 350
+  - 12.5
+  - 13.5
+  - 0.005
+extended:
+  transient: 2000.0
+  measurement: 10000.0
+workers: 60
+grid:
+- - 6
+  - 16
+  - 0.25
+- - 0
+  - 350
+  - 0.05
+cut_steps:
+- 0.0025
+- 0.00125
+long_steps:
+- 0.005
+- 0.0025
+onset:
+- 19
+- 32
+fixed: 24.4
+near_hopf: 0.1
+high_lag: 8
+other:
+  step: 0.0025
+  transient: 1200.0
+  measurement: 1800.0
+benchmark:
+  step: 0.00125
+  transient: 400.0
+  measurement: 960.0
+  sample_interval: 0.005

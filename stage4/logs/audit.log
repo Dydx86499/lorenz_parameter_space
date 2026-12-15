@@ -1,0 +1,89 @@
+2026-12-14T18:57:48+08:00
+python -u audit.py 
+random 0
+random 1
+random 2
+random 3
+random 4
+spatial 0
+spatial 1
+spatial 2
+spatial 3
+spatial 4
+ scheme  outer  inner  train  valid  test  guard  inner_guard  min_guard_distance   n0    n1    n2
+ random      0     -1 229099      0 57275      0            0                0.01 4067 21418 31790
+ random      0      1 171824  57275 57275      0            0                0.01 4067 21419 31789
+ random      0      2 171824  57275 57275      0            0                0.01 4067 21419 31789
+ random      0      3 171824  57275 57275      0            0                0.01 4066 21419 31790
+ random      0      4 171825  57274 57275      0            0                0.01 4066 21418 31790
+ random      1     -1 229099      0 57275      0            0                0.01 4067 21419 31789
+ random      1      0 171824  57275 57275      0            0                0.01 4067 21418 31790
+ random      1      2 171824  57275 57275      0            0                0.01 4067 21419 31789
+ random      1      3 171824  57275 57275      0            0                0.01 4066 21419 31790
+ random      1      4 171825  57274 57275      0            0                0.01 4066 21418 31790
+ random      2     -1 229099      0 57275      0            0                0.01 4067 21419 31789
+ random      2      0 171824  57275 57275      0            0                0.01 4067 21418 31790
+ random      2      1 171824  57275 57275      0            0                0.01 4067 21419 31789
+ random      2      3 171824  57275 57275      0            0                0.01 4066 21419 31790
+ random      2      4 171825  57274 57275      0            0                0.01 4066 21418 31790
+ random      3     -1 229099      0 57275      0            0                0.01 4066 21419 31790
+ random      3      0 171824  57275 57275      0            0                0.01 4067 21418 31790
+ random      3      1 171824  57275 57275      0            0                0.01 4067 21419 31789
+ random      3      2 171824  57275 57275      0            0                0.01 4067 21419 31789
+ random      3      4 171825  57274 57275      0            0                0.01 4066 21418 31790
+ random      4     -1 229100      0 57274      0            0                0.01 4066 21418 31790
+ random      4      0 171825  57275 57274      0            0                0.01 4067 21418 31790
+ random      4      1 171825  57275 57274      0            0                0.01 4067 21419 31789
+ random      4      2 171825  57275 57274      0            0                0.01 4067 21419 31789
+ random      4      3 171825  57275 57274      0            0                0.01 4066 21419 31790
+spatial      0     -1 144069      0 57099  85206            0                1.01 3666 23239 30194
+spatial      0      1  80901  30750 57099  85206        32418                1.01 2900 10944 16906
+spatial      0      2  59624  41318 57099  85206        43127                1.02 2999 17231 21088
+spatial      0      3  59073  41695 57099  85206        43301                1.01 2827 13989 24879
+spatial      0      4  81593  30306 57099  85206        32170                1.01 2287 11007 17012
+spatial      1     -1 142655      0 57617  86102            0                1.01 4787 18973 33857
+spatial      1      0  80901  30286 57617  86102        31468                1.01 1793 13253 15240
+spatial      1      2  80654  30314 57617  86102        31687                1.01 1819 14161 14334
+spatial      1      3  58681  41308 57617  86102        42666                1.02 2521 14609 24178
+spatial      1      4  59736  40747 57617  86102        42172                1.01 2636 15584 22527
+spatial      2     -1 142966      0 57409  85999            0                1.01 4209 24249 28951
+spatial      2      0  59624  41091 57409  85999        42251                1.01 2464 16564 22063
+spatial      2      1  80654  30575 57409  85999        31737                1.01 2382  9920 18273
+spatial      2      3  80625  30528 57409  85999        31813                1.01 1841  9795 18892
+spatial      2      4  59863  40772 57409  85999        42331                1.02 2833 14843 23096
+spatial      3     -1 142643      0 57581  86150            0                1.01 3731 19666 34184
+spatial      3      0  59073  41127 57581  86150        42443                1.02 2761 16783 21583
+spatial      3      1  58681  41412 57581  86150        42550                1.01 3585 14111 23716
+spatial      3      2  80625  30351 57581  86150        31667                1.01 2327 12653 15371
+spatial      3      4  81574  29753 57581  86150        31316                1.01 2224 12405 15124
+spatial      4     -1 144671      0 56668  85035            0                1.01 3940 20966 31762
+spatial      4      0  81593  30712 56668  85035        32366                1.01 2004 13013 15695
+spatial      4      1  59736  41630 56668  85035        43305                1.02 3478 13619 24533
+spatial      4      2  59863  41584 56668  85035        43224                1.01 3105 18238 20241
+spatial      4      3  81574  30745 56668  85035        32352                1.01 2032 10939 17774
+central rectangle example
+nearest sigma within expanded r 1.25
+nearest r below and above within expanded sigma 82.45 117.55
+	Command being timed: "python -u audit.py"
+	User time (seconds): 20.06
+	System time (seconds): 0.81
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 352200
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 267002
+	Voluntary context switches: 34
+	Involuntary context switches: 50
+	Swaps: 0
+	File system inputs: 16
+	File system outputs: 395216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,15 @@
+from evaluate import *
+g=diagnostics()
+tables={k:[] for k in ['metrics','regression','per_class','confusion']}
+for s,p,a in subsets(g):
+    if not p.startswith('fold'):summarize(a,s,p,tables)
+for t in ['metrics','regression']:
+    print(pd.DataFrame(tables[t]).round(6).to_string(index=False))
+for s,a in g.groupby('scheme'):
+    print(s,a.distance.quantile([.25,.5,.75]),a[(a.sigma==10)&(a.r==100)].to_string(index=False))
+    for k in ['reg','idw']:
+        b=a.loc[abs(a['error_'+k]).idxmax()]
+        print(k,b[['sigma','r','label','exponent','reg','idw','fold']].to_dict())
+    print(a[a.zoom & (a.label==1)].groupby('sigma')[['label',*NAMES]].agg(lambda x:(x==1).sum()))
+    print(pd.crosstab(a.loc[a.three,'sigma'],a.loc[a.three,'fold']))
+print(read('outer_choices').query("selected").round(5).to_string(index=False))
