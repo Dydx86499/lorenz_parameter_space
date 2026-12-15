@@ -1,0 +1,156 @@
+2026-12-14T20:00:41+08:00
+python -u -c exec\(open\(\'cache/inspect.py.tmp\'\).read\(\)\) 
+ scheme subset   model      n  correct  accuracy  macro_classes  macro_f1  periods  found  missed  false_alarm
+ random    all nearest 286374   283254  0.989105              3  0.991641   107093 105587    1506         1579
+ random    all      rf 286374   283406  0.989636              3  0.991953   107093 104902    2191          732
+ random    all     svm 286374   279283  0.975239              3  0.981019   107093 100478    6615          427
+ random   edge nearest 118984   115864  0.973778              3  0.965685    22697  21191    1506         1579
+ random   edge      rf 118984   116016  0.975055              3  0.964563    22697  20506    2191          732
+ random   edge     svm 118984   111893  0.940404              3  0.919338    22697  16082    6615          427
+ random  other nearest 167390   167390  1.000000              3  1.000000    84396  84396       0            0
+ random  other      rf 167390   167390  1.000000              3  1.000000    84396  84396       0            0
+ random  other     svm 167390   167390  1.000000              3  1.000000    84396  84396       0            0
+ random   zoom nearest   2522     2460  0.975416              2  0.929152      242    211      31           31
+ random   zoom      rf   2522     2458  0.974623              2  0.924919      242    203      39           25
+ random   zoom     svm   2522     2280  0.904044              2  0.474802      242      0     242            0
+ random  three nearest     63       63  1.000000              1  1.000000       63     63       0            0
+ random  three      rf     63       62  0.984127              1  0.992000       63     62       1            0
+ random  three     svm     63        0  0.000000              1  0.000000       63      0      63            0
+spatial    all nearest 286374   251275  0.877436              3  0.903951   107093  90260   16833        17555
+spatial    all      rf 286374   251515  0.878275              3  0.904997   107093  89313   17780        16473
+spatial    all     svm 286374   254690  0.889361              3  0.912440   107093  87568   19525        11560
+spatial   edge nearest 118984    90105  0.757287              3  0.643156    22697   9604   13093        15153
+spatial   edge      rf 118984    90364  0.759463              3  0.655791    22697   9103   13594        14501
+spatial   edge     svm 118984    93601  0.786669              3  0.680155    22697   8056   14641        10284
+spatial  other nearest 167390   161170  0.962841              3  0.970967    84396  80656    3740         2402
+spatial  other      rf 167390   161151  0.962728              3  0.970905    84396  80210    4186         1972
+spatial  other     svm 167390   161089  0.962357              3  0.970290    84396  79512    4884         1276
+spatial   zoom nearest   2522     2280  0.904044              2  0.474802      242      0     242            0
+spatial   zoom      rf   2522     2280  0.904044              2  0.474802      242      0     242            0
+spatial   zoom     svm   2522     2280  0.904044              2  0.474802      242      0     242            0
+spatial  three nearest     63        0  0.000000              1  0.000000       63      0      63            0
+spatial  three      rf     63        0  0.000000              1  0.000000       63      0      63            0
+spatial  three     svm     63        0  0.000000              1  0.000000       63      0      63            0
+ scheme subset model      n       sd      mae     rmse            r2
+ random    all   idw 286374 1.117157 0.035542 0.133380  9.857450e-01
+ random    all   reg 286374 1.117157 0.037560 0.140699  9.841380e-01
+ random   edge   idw 118984 0.989888 0.068529 0.203811  9.576080e-01
+ random   edge   reg 118984 0.989888 0.073584 0.215371  9.526630e-01
+ random  other   idw 167390 1.063627 0.012094 0.030150  9.991960e-01
+ random  other   reg 167390 1.063627 0.011954 0.029945  9.992070e-01
+ random   zoom   idw   2522 0.515601 0.064897 0.161352  9.020690e-01
+ random   zoom   reg   2522 0.515601 0.069335 0.168914  8.926750e-01
+ random  three   idw     63 0.000899 0.036645 0.118583 -1.739846e+04
+ random  three   reg     63 0.000899 0.073052 0.189664 -4.450898e+04
+spatial    all   idw 286374 1.117157 0.371067 0.722224  5.820580e-01
+spatial    all   reg 286374 1.117157 0.376682 0.758329  5.392260e-01
+spatial   edge   idw 118984 0.989888 0.614829 0.985350  9.149000e-03
+spatial   edge   reg 118984 0.989888 0.650114 0.988606  2.589000e-03
+spatial  other   idw 167390 1.063627 0.197797 0.449702  8.212400e-01
+spatial  other   reg 167390 1.063627 0.182321 0.537695  7.444400e-01
+spatial   zoom   idw   2522 0.515601 0.299575 0.550859 -1.414400e-01
+spatial   zoom   reg   2522 0.515601 0.287225 0.544839 -1.166300e-01
+spatial  three   idw     63 0.000899 1.490198 1.491090 -2.751034e+06
+spatial  three   reg     63 0.000899 1.491182 1.492397 -2.755860e+06
+random 0.25    0.000143
+0.50    0.000143
+0.75    0.000143
+Name: distance, dtype: float64  sigma     r  closest_sigma  closest_r  distance  nearest       idw scheme  fold  label  exponent       reg  rf  svm  reviewed_lag  edge  zoom  three  wrong_nearest  wrong_rf  wrong_svm  error_idw  error_reg
+  10.0 100.0           10.0      99.95  0.000143        1 -0.000203 random     0      1 -0.000962 -0.000195   1    2           3.0  True  True   True          False     False       True   0.000759   0.000766
+reg {'sigma': 15.5, 'r': 328.4, 'label': 1, 'exponent': -0.0001394142483934796, 'reg': 3.405789094709744, 'idw': 3.32801219591213, 'fold': 4}
+idw {'sigma': 15.5, 'r': 328.4, 'label': 1, 'exponent': -0.0001394142483934796, 'reg': 3.405789094709744, 'idw': 3.32801219591213, 'fold': 4}
+       label  nearest  rf  svm
+sigma                         
+9.00       8        4   2    0
+9.25       7        3   2    0
+9.50      25       23  20    0
+9.75      29       26  24    0
+10.00     32       27  28    0
+10.25     52       49  48    0
+10.50     34       30  29    0
+10.75     26       24  25    0
+11.00     29       25  25    0
+fold   0  1  2  3  4
+sigma               
+9.50   4  2  3  3  3
+9.75   1  4  2  6  2
+10.00  3  2  4  2  5
+10.25  1  3  7  3  3
+spatial 0.25    0.023429
+0.50    0.032286
+0.75    0.041143
+Name: distance, dtype: float64  sigma     r  closest_sigma  closest_r  distance  nearest      idw  scheme  fold  label  exponent      reg  rf  svm  reviewed_lag  edge  zoom  three  wrong_nearest  wrong_rf  wrong_svm  error_idw  error_reg
+  10.0 100.0           10.0      82.45  0.050143        2 1.580678 spatial     0      1 -0.000962 1.553037   2    2           3.0  True  True   True           True      True       True   1.581639   1.553999
+reg {'sigma': 16.0, 'r': 348.9, 'label': 2, 'exponent': 3.9916653544727163, 'reg': -0.0002438651488758728, 'idw': 0.00033275140712511926, 'fold': 0}
+idw {'sigma': 16.0, 'r': 348.9, 'label': 2, 'exponent': 3.9916653544727163, 'reg': -0.0002438651488758728, 'idw': 0.00033275140712511926, 'fold': 0}
+       label  nearest  rf  svm
+sigma                         
+9.00       8        0   0    0
+9.25       7        0   0    0
+9.50      25        0   0    0
+9.75      29        0   0    0
+10.00     32        0   0    0
+10.25     52        0   0    0
+10.50     34        0   0    0
+10.75     26        0   0    0
+11.00     29        0   0    0
+fold    0
+sigma    
+9.50   15
+9.75   15
+10.00  16
+10.25  17
+ scheme  outer model  value   weight    mean     std  size  selected
+ random      0   reg      1  uniform 0.04047 0.00073     4      True
+ random      0    rf      1  uniform 0.99137 0.00023     4      True
+ random      0   svm     50  uniform 0.98059 0.00027     4      True
+ random      1   reg      1  uniform 0.04067 0.00030     4      True
+ random      1    rf      8  uniform 0.99110 0.00014     4      True
+ random      1   svm     50  uniform 0.98058 0.00054     4      True
+ random      2   reg      1  uniform 0.03999 0.00078     4      True
+ random      2    rf      1  uniform 0.99144 0.00037     4      True
+ random      2   svm     50  uniform 0.98070 0.00040     4      True
+ random      3   reg      1  uniform 0.04007 0.00062     4      True
+ random      3    rf      8  uniform 0.99134 0.00024     4      True
+ random      3   svm     50  uniform 0.98056 0.00050     4      True
+ random      4   reg      1  uniform 0.04017 0.00068     4      True
+ random      4    rf      8  uniform 0.99125 0.00047     4      True
+ random      4   svm     50  uniform 0.98080 0.00050     4      True
+spatial      0   reg      1  uniform 0.37877 0.08475     4      True
+spatial      0    rf      8 balanced 0.90530 0.02289     4      True
+spatial      0   svm      1  uniform 0.90290 0.04577     4      True
+spatial      1   reg      1  uniform 0.45262 0.02649     4      True
+spatial      1    rf      1 balanced 0.87381 0.02512     4      True
+spatial      1   svm      1  uniform 0.89400 0.02102     4      True
+spatial      2   reg      1  uniform 0.44440 0.07941     4      True
+spatial      2    rf      8 balanced 0.89669 0.02252     4      True
+spatial      2   svm     10 balanced 0.89158 0.03290     4      True
+spatial      3   reg      8  uniform 0.45713 0.09618     4      True
+spatial      3    rf      1 balanced 0.89679 0.01605     4      True
+spatial      3   svm      1 balanced 0.88386 0.04463     4      True
+spatial      4   reg      8  uniform 0.45958 0.05445     4      True
+spatial      4    rf      1 balanced 0.87804 0.01657     4      True
+spatial      4   svm      1  uniform 0.90128 0.03112     4      True
+	Command being timed: "python -u -c exec(open('cache/inspect.py.tmp').read())"
+	User time (seconds): 8.52
+	System time (seconds): 0.53
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 453312
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 200195
+	Voluntary context switches: 3
+	Involuntary context switches: 40
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 227128
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

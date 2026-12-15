@@ -1,0 +1,37 @@
+2026-12-14T20:19:23+08:00
+python tables.py 
+overall.tex 6
+edges.tex 12
+local.tex 12
+newpoints.tex 6
+matrix_random.tex 9
+matrix_spatial.tex 9
+matrix_global.tex 9
+matrix_window.tex 9
+errors_table.tex 12
+fold_table.tex 10
+final_table.tex 12
+cost_table.tex 9
+	Command being timed: "python tables.py"
+	User time (seconds): 0.83
+	System time (seconds): 0.13
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 179496
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 27607
+	Voluntary context switches: 2
+	Involuntary context switches: 7
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 104
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,53 @@
+2026-12-14T20:19:34+08:00
+python -u example.py 
+sigma                                           10.025
+r                                              100.175
+group                                           window
+long_label                                         NaN
+long_exponent                                      NaN
+long_reason                                        NaN
+long_run                                         False
+coarse_label                                       1.0
+fine_label                                         1.0
+coarse_exponent                              -0.001553
+exponent                                     -0.001552
+coarse_reason      repeated_full_peak_state_and_period
+fine_reason        repeated_full_peak_state_and_period
+risk                                             False
+status                                        verified
+label                                              1.0
+lag                                                6.0
+closest_sigma                                     10.0
+closest_r                                       100.15
+distance                                      0.002501
+nearest                                              1
+idw                                          -0.000346
+svm                                                  2
+rf                                                   1
+reg                                           0.037792
+rf first tree [('sigma', '<=', 10.875, 181264), ('sigma', '>', 8.875, 88396), ('sigma', '>', 9.875, 35291), ('sigma', '<=', 10.625, 17632), ('r', '>', 23.90000057220459, 13254), ('r', '<=', 224.375, 12330), ('r', '<=', 147.17499542236328, 7568), ('r', '>', 92.07500076293945, 4677), ('sigma', '<=', 10.125, 2088), ('r', '>', 93.125, 687), ('r', '<=', 100.82500076293945, 674), ('r', '>', 99.5999984741211, 86)] leaf [0. 1. 0.] size 14 average [0.         0.98625158 0.01374842]
+reg first tree [('sigma', '<=', 11.625, 181264), ('r', '<=', 226.4749984741211, 101728), ('r', '>', 23.875, 65917), ('sigma', '>', 9.125, 58951), ('sigma', '<=', 10.125, 25690), ('r', '<=', 198.5250015258789, 10256), ('r', '<=', 162.9749984741211, 8838), ('r', '<=', 131.5250015258789, 7035), ('r', '>', 40.625, 5435), ('r', '<=', 118.2249984741211, 4597), ('r', '<=', 100.7750015258789, 3948), ('r', '>', 88.82500076293945, 3037), ('r', '>', 90.4749984741211, 576), ('r', '>', 92.07500076293945, 501), ('r', '>', 93.82500076293945, 431), ('sigma', '>', 9.625, 344), ('r', '>', 95.67499923706055, 171), ('r', '>', 99.125, 129), ('sigma', '>', 9.875, 39), ('r', '>', 99.7750015258789, 20)] leaf [-0.00025173] size 12 average 0.037792334987981714
+svm [ 10.99856219 174.99433573] [  2.95834015 101.06341651] [-0.32909069 -0.74032067] [  931 25336 26273] 1.0 [-2.681218152367078, -41.27171630180493, -1.3266418019598163] [0 1 2]
+	Command being timed: "python -u example.py"
+	User time (seconds): 2.31
+	System time (seconds): 0.61
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.93
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 976436
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 296008
+	Voluntary context switches: 102
+	Involuntary context switches: 31
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,4 @@
+model,value,weight,n_fit,n_query,max_difference
+rf,8,balanced,144069,57099,0.0
+svm,1,uniform,144069,57099,0.0
+reg,1,uniform,144069,57099,0.0

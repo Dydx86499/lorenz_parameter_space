@@ -1,0 +1,3 @@
+sigma,r,group,long_label,long_exponent,long_reason,long_run,coarse_label,fine_label,coarse_exponent,exponent,coarse_reason,fine_reason,risk,status,label,lag
+14.125,242.5,global,,,,False,1.0,,-0.0010216039051691725,0.1855412944481775,repeated_full_peak_state_and_period,recurrence_without_finite_amplitude_or_neutral_exponent,False,unresolved,,
+10.725,103.675,window,,,,False,,,0.09726755656466311,0.09296899822454001,weak_or_inconsistent_positive_exponent,recurrence_without_finite_amplitude_or_neutral_exponent,False,unresolved,,
