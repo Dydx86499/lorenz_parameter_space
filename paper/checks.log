@@ -1,4 +1,5 @@
-Template geometry, grid, columns, font table, styles, headings and type sizes matched. Word math objects: 171
-All 7 tables checked against source rows. Counts, overlapping coordinates and local misses verified.
-10 PDF pages, continuous page numbers, all fonts embedded. References and conclusion on page 10.
-Word equations matched the manuscript: 18 displays and 153 inline expressions. PDF math symbols checked.
+表 1–3 已与指数谱、初值实验和单参数复核结果核对，窗口共 1270 个周期点。
+表 4 已与周期段核对。双参数共 287041 点，公共坐标 7001 个。
+表 5 已与单参数测试和回归误差核对。已检查原网格子集和两组独立测试点。
+表 6–8 已与双参数全域、窗口和独立新点的分类结果核对。
+PDF 共 10 页，页码连续。已检查 11 幅图、8 张表、7 条文献及字体嵌入。

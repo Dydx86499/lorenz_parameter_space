@@ -1,0 +1,543 @@
+% !TeX program = xelatex
+% 进入本文件所在目录，以 XeLaTeX 连续编译两次。图片位于 figures/。
+\documentclass[a4paper,twocolumn,10pt]{article}
+\usepackage[left=90bp,right=90bp,top=72bp,bottom=72bp,
+            headheight=16bp,headsep=19bp,footskip=34bp]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,unicode-math}
+\usepackage{graphicx,booktabs,caption,fancyhdr,xcolor,needspace}
+\usepackage{titlesec,enumitem,placeins,indentfirst}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\graphicspath{{figures/}}
+
+% 个人信息留空。填写后只需重新编译本文件。
+\newcommand{\StudentID}{}
+\newcommand{\StudentName}{}
+\newcommand{\PhoneNumber}{}
+\newcommand{\EmailAddress}{}
+\newcommand{\CourseYear}{2026}
+\newcommand{\PaperTitle}{洛伦兹系统参数空间中的周期窗口与运动预测}
+\hypersetup{pdftitle={\PaperTitle},pdfsubject={动力系统课程论文},pdfauthor={\StudentName},
+ pdfkeywords={洛伦兹系统，分岔，周期窗口，李雅普诺夫指数，运动预测}}
+
+% Word 磅对应 TeX 的 bp。优先用模板原字库，无原字库时用 TeX Live 字体。
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}
+  {\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]}
+\IfFontExistsTF{Cambria Math}{\setmathfont{Cambria Math}}{\setmathfont{STIXTwoMath-Regular.otf}}
+\defaultCJKfontfeatures{}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[AutoFakeBold=2]}
+  {\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimHei}{\newCJKfontfamily\hei{SimHei}[AutoFakeBold=2]}
+  {\newCJKfontfamily\hei{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\IfFontExistsTF{FangSong}{\newCJKfontfamily\fang{FangSong}}
+  {\newCJKfontfamily\fang{FandolFang-Regular.otf}}
+\IfFontExistsTF{KaiTi}{\newCJKfontfamily\kai{KaiTi}}
+  {\newCJKfontfamily\kai{FandolKai-Regular.otf}}
+\xeCJKsetup{PunctStyle=quanjiao}
+\setlength{\columnsep}{35.4bp}
+\setlength{\parindent}{18bp}
+\setlength{\parskip}{6bp plus .5bp minus 1bp}
+\setlength{\topskip}{12bp}
+\setlength{\emergencystretch}{1em}
+\setlength{\jot}{2bp}
+\setlength{\mathsurround}{0pt}
+\setlength{\arraycolsep}{3bp}
+\renewcommand{\arraystretch}{1.13}
+\renewcommand{\normalsize}{\fontsize{9bp}{18bp}\selectfont
+ \abovedisplayskip=4bp plus 1bp minus 1bp
+ \belowdisplayskip=4bp plus 1bp minus 1bp
+ \abovedisplayshortskip=2bp plus 1bp
+ \belowdisplayshortskip=3bp plus 1bp}
+\normalsize
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[C]{{\fontsize{12bp}{14bp}\selectfont\fang\CourseYear 年动力系统课程论文}}
+\renewcommand{\headrulewidth}{.7bp}
+\fancyfoot[C]{\fontsize{9bp}{11bp}\selectfont\thepage}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\titleformat{\section}{\hei\fontsize{10.5bp}{18bp}\selectfont}{\thesection}{12.75bp}{}
+\titleformat{\subsection}{\hei\fontsize{9bp}{18bp}\selectfont}{\thesubsection}{8bp}{}
+\titlespacing{\section}{0pt}{5bp plus 2bp}{0bp}
+\titlespacing{\subsection}{0pt}{3bp plus 1bp}{0bp}
+\DeclareCaptionFont{capfont}{\fontsize{7.5bp}{11bp}\selectfont}
+\captionsetup{font=capfont,labelsep=space,justification=centering,skip=4bp}
+\captionsetup[table]{position=top}
+\setlength{\abovecaptionskip}{4bp}
+\setlength{\belowcaptionskip}{0bp}
+\setlength{\intextsep}{8bp plus 2bp minus 1bp}
+\setlength{\textfloatsep}{10bp plus 2bp minus 1bp}
+\setlength{\floatsep}{9bp}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.82}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.77}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}
+\raggedbottom
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=5000
+\newcommand{\fig}[3][.98]{%
+  \begin{figure}[!htb]\centering
+  \includegraphics[width=#1\linewidth]{#2.png}
+  \caption{#3}\label{fig:#2}\end{figure}}
+\newenvironment{datatable}[3]{%
+ \begin{table}[!htb]\centering\caption{#2}\label{tab:#1}
+ \fontsize{6.5bp}{10bp}\selectfont\setlength{\tabcolsep}{2bp}%
+ \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#3@{}}\toprule[1.1bp]
+ }{\bottomrule[1.1bp]\end{tabular*}\end{table}}
+\newcommand{\figref}[1]{图\ref{fig:#1}}
+\newcommand{\tabref}[1]{表\ref{tab:#1}}
+\newcommand{\src}[1]{\textsuperscript{\cite{#1}}}
+\newcommand{\lmax}{\widehat{\lambda}_{\max}}
+\newcommand{\rh}{r_{\mathrm H}}
+\newcommand{\vect}[1]{\symbf{#1}}
+\newcommand{\dif}{\mathop{}\!\mathrm{d}}
+\newcommand{\MAE}{\mathrm{MAE}}
+\begin{document}
+\twocolumn[{%
+\begin{minipage}{\textwidth}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\vspace*{29bp}
+{\centering\hei\fontsize{18bp}{22bp}\selectfont\PaperTitle\par}
+\vspace{18bp}
+{\centering\hei\fontsize{10.5bp}{13.5bp}\selectfont
+ \textbf{学号：24371499\makebox[69bp][l]{\StudentID}姓名：邓雨轩\makebox[46bp][l]{\StudentName}}\textsuperscript{1}\par}
+{\centering\fang\fontsize{10.5bp}{13.5bp}\selectfont
+ （北京航空航天大学 人工智能研究院 北京 100191）\textsuperscript{1}\par}
+\vspace{21bp}
+{\fontsize{9bp}{12bp}\selectfont
+\textbf{摘\ 要}\quad
+固定洛伦兹系统的 $\sigma=10$、$b=8/3$ 和初值 $(1,1,1)$，将 $r$ 依次取为 $99$、$100$ 和 $101$，观察到的运动从混沌转为周期，又回到混沌。本文结合平衡点稳定性、轨迹返回和最大李雅普诺夫指数，考察这一周期窗口在参数平面上的位置，并检验只用参数能否预测窗口内的运动。当 $\sigma$ 从 $10$ 增至 $10.25$，三峰周期段的中点沿 $r$ 轴移动 $3.625$，超过两段各自采样跨度的四倍。固定 $\sigma=10$ 时，随机抽点检验中，随机森林识别了窗口内全部 $1\,270$ 个周期点。整段留出 $[99,101)$ 后，这些点全部误判为混沌。在双参数整块留出检验中，支持向量机的总体准确率为 $88.94\%$，而类别边界附近的周期召回率仅为 $35.49\%$。预测能否识别窄周期窗口，取决于训练样本与窗口的相对位置。\par
+\vspace{9bp}
+\textbf{关键词}\quad 洛伦兹系统，分岔，周期窗口，李雅普诺夫指数，运动预测\par}
+\vspace{11bp}
+\end{minipage}
+}]
+\section{引言}
+洛伦兹在研究热对流时发现，即便方程中没有随机项，两个极为接近的初始状态也可能演化出相差很远的轨迹\src{lorenz}。这给长期预测带来困难。不过，预测某一时刻的精确位置和判断一条轨迹将呈现何种运动，所需的信息未必相同。
+
+\fig{paths}{固定 $\sigma=10$ 时两条轨迹的 $x$--$z$ 投影}
+
+\figref{paths}给出了一个直观的例子。$r=28$ 时，轨迹在两翼之间不规则地穿行。$r=100$ 时，轨迹沿一条闭合曲线反复运行。若只计算 $r=99$ 和 $r=101$ 两点，两端都会得到混沌，夹在中间的周期运动就可能被忽略。
+
+教材第九章及课后习题讨论了改变 $r$ 时出现的暂态混沌、倍周期和间歇性的规则振荡\src{book}。本文先将这些现象放在同一条参数轴上考察，再改变普朗特数 $\sigma$，追踪周期窗口在平面上的位置。最后，把部分数值结果留作测试，比较已知点靠近测试点和整片区域缺少样本时的预测误差。
+
+\section{理论分析}
+\subsection{洛伦兹方程及其对称性}
+记 $x$ 为对流强度变量，$y$ 为水平温差变量，$z$ 描述竖直温度分布偏离线性分布的程度。无量纲洛伦兹方程为
+\begin{equation}\label{eq:lorenz}
+\left\{\begin{aligned}
+\dot x&=\sigma(y-x),\\
+\dot y&=rx-y-xz,\\
+\dot z&=xy-bz .
+\end{aligned}\right.
+\end{equation}
+其中 $r$ 是瑞利数与临界瑞利数的比值，$b$ 与几何形状有关。下文固定 $b=8/3$。除非另有说明，单参数实验均取 $\sigma=10$。
+
+若 $(x,y,z)$ 是一条解，则 $(-x,-y,z)$ 也是解。两条对称轨迹的高度 $z$ 完全相同。因此，观察到一串峰高重复时，还要检查峰顶的 $x$、$y$ 坐标，才能判断轨迹是否已绕行一周。
+
+\subsection{原点的稳定性与叉形分岔}
+令式\eqref{eq:lorenz}右边为零。由 $y=x$ 得
+\[
+ x(r-1-z)=0,\qquad x^2=bz .
+\]
+原点 $O$ 始终存在。当 $r>1$ 时，还出现两个关于 $z$ 轴对称的平衡点
+\[
+ C_\pm=(\pm a,\pm a,r-1),\quad a=\sqrt{b(r-1)} .
+\]
+原点处的特征方程为
+\[
+ (\lambda+b)\big[\lambda^2+(\sigma+1)\lambda+\sigma(1-r)\big]=0 .
+\]
+$r<1$ 时，三个特征值的实部均为负。$r>1$ 时，方括号中的二次式有一个正根。临界点 $r=1$ 处有一个零根，线性化不足以判定稳定性。
+
+为同时处理 $0\le r\le 1$，取
+\[
+ V=\frac12\left(\frac{x^2}{\sigma}+y^2+z^2\right).
+\]
+沿轨迹求导，三次项恰好相消。将余项配方，得到
+\begin{equation}\label{eq:energy}
+\begin{aligned}
+\dot V={}&-\frac{1+r}{2}(x-y)^2-bz^2\\
+         &-\frac{1-r}{2}(x^2+y^2).
+\end{aligned}
+\end{equation}
+当 $0\le r<1$ 时，除原点外处处有 $\dot V<0$。当 $r=1$ 时，$\dot V=0$ 要求 $x=y$ 且 $z=0$。若 $x\ne0$，则 $\dot z=x^2>0$，轨迹立即离开这个集合。由于 $V$ 的次水平集有界，按不变集原理，临界点处所有轨迹仍趋于原点。
+
+越过 $r=1$ 后，原点失稳，两支稳定的非零平衡点从原点分出，形成超临界叉形分岔。两支的稳定范围可以由同一个特征方程求出。
+
+\subsection{非零平衡点的局部失稳}
+式\eqref{eq:lorenz}的雅可比矩阵为
+\[
+ J(x,y,z)=
+ \begin{pmatrix}
+ -\sigma&\sigma&0\\
+ r-z&-1&-x\\
+ y&x&-b
+ \end{pmatrix}.
+\]
+在 $C_\pm$ 处，代入 $r-z=1$ 和 $x^2=b(r-1)$，展开 $\det(\lambda I-J)$ 得
+\begin{equation}\label{eq:poly}
+\begin{aligned}
+ 0&=\lambda^3+a_1\lambda^2+a_2\lambda+a_3,\\
+ a_1&=\sigma+b+1,\qquad a_2=b(\sigma+r),\\
+ a_3&=2\sigma b(r-1).
+\end{aligned}
+\end{equation}
+$r>1$ 时三个系数均为正。由三阶劳斯–赫尔维茨判据，全部根实部为负等价于 $a_1a_2>a_3$。整理后得到
+\[
+ (\sigma-b-1)r<\sigma(\sigma+b+3).
+\]
+本文所取的 $\sigma$ 均大于 $b+1$，故非零平衡点的局部渐近稳定范围是
+\begin{equation}\label{eq:hopf}
+ 1<r<\rh,\qquad
+ \rh=\frac{\sigma(\sigma+b+3)}{\sigma-b-1}.
+\end{equation}
+
+当 $\sigma=10$ 时，$\rh=470/19\approx24.7368$。当 $r=\rh$ 时，式\eqref{eq:poly}分解为
+\[
+ (\lambda+a_1)(\lambda^2+a_2)=0 .
+\]
+一对共轭根落在虚轴上。教材指出，此处发生亚临界霍普夫分岔\src{book}。上述计算确定了失稳位置，分岔方向则需要非线性分析。
+
+$\rh$ 描述的是平衡点附近微小扰动的增长或衰减。初值离平衡点较远时，即使 $r<\rh$，也有可能长期观察到不规则振荡。下文将用同一参数下的不同初值检验这一区别。
+
+\subsection{大参数极限与守恒量}
+当 $r$ 很大时，方程中各项的量级相差悬殊。依照教材习题 9.5.5，令 $\varepsilon=1/\sqrt r$，引入快时间 $s=t/\varepsilon$ 和缩放变量
+\[
+ X=\varepsilon x,\quad Y=\sigma\varepsilon^2y,\quad
+ Z=\sigma(\varepsilon^2z-1).
+\]
+用撇号表示对 $s$ 求导。代入式\eqref{eq:lorenz}可得
+\begin{equation}\label{eq:fast}
+ \left\{\begin{aligned}
+ X'&=Y-\varepsilon\sigma X,\\
+ Y'&=-XZ-\varepsilon Y,\\
+ Z'&=XY-\varepsilon b(Z+\sigma).
+ \end{aligned}\right.
+\end{equation}
+令 $\varepsilon=0$，随 $\varepsilon$ 缩小的项消失。由 $XX'=Z'$ 和 $YY'+ZZ'=0$，得到两个守恒量
+\begin{equation}\label{eq:invs}
+ H_1=\frac{X^2}{2}-Z,\qquad H_2=Y^2+Z^2 .
+\end{equation}
+轨迹同时位于两个等值面上。例如，缩放初值取 $(0.5,1,0)$ 时，$H_1=1/8$、$H_2=1$。消去 $Y,Z$，有
+\[
+ (X')^2=1-\left(\frac{X^2}{2}-\frac18\right)^2 .
+\]
+$X$ 在 $-1.5$ 与 $1.5$ 之间往复，给出了极限系统规则振荡的一个具体例子。有限 $r$ 时，式\eqref{eq:fast}仍含耗散项，需要另行检验近似能维持多久。
+
+\section{数值实验}
+\subsection{三维返回与峰间时间}
+对每个参数点，独立地从 $(1,1,1)$ 出发，用四阶龙格–库塔法求解式\eqref{eq:lorenz}。初算步长为 $0.005$，先舍去 $160$ 个时间单位，再观测 $480$ 个时间单位。每隔 $0.05$ 记录一次状态，每个积分步检查 $\dot z$ 是否从正变为非正。若发生变号，用步长两端的位置和速度作三次埃尔米特插值，再在步内二分定位峰顶。
+
+设 $z$ 的第 $n$ 个局部极大值出现在 $t_n$，对应的三维位置记为 $P_n$。\figref{peaks}比较了\figref{paths}中两条轨迹最后的 $21$ 个峰。$r=28$ 时峰高起伏不规则，$r=100$ 时三个峰为一组重复出现。若每隔 $m$ 个峰，轨迹才第一次稳定地回到原处，就称它为 $m$ 峰周期运动。用各组返回时间的中位数估计周期
+\begin{equation}\label{eq:period}
+ T_m=\operatorname{median}_n(t_{n+m}-t_n).
+\end{equation}
+
+\fig{peaks}{两条轨迹后期的峰高序列}
+
+以 $r=166$ 为例，连续四个峰的高度约为 $227.70$、$196.18$、$227.70$、$196.18$。第一个峰和第三个峰一样高，$x$ 却从 $40.03$ 变为 $-40.03$，轨迹恰好走到另一翼。再经过两个峰，$P_n$ 的三个分量才同时复原。若用高度代替位置，测得的周期就会缩短一半。
+
+\subsection{最大李雅普诺夫指数的计算与核验}
+给定一条轨迹 $\vect u(t)$，它与邻近轨迹的微小偏差 $\vect v$ 满足一阶变分方程
+\[
+ \dot{\vect v}=J\big(\vect u(t)\big)\vect v .
+\]
+同步推进状态与偏差，每隔 $\Delta t=0.1$ 记录偏差的伸长倍数 $g_k$，再把偏差缩放到单位长度。以一般方向开始，累计 $N$ 段后，有限时间最大李雅普诺夫指数的估计为\src{benettin}
+\begin{equation}\label{eq:lyap}
+ \lmax(T)=\frac{1}{T}\sum_{k=1}^N\ln g_k,\quad T=N\Delta t .
+\end{equation}
+
+轨迹趋向稳定平衡点时，微扰最终衰减。沿稳定周期轨道切向的微扰相当于改变了出发时刻，经过一周后不会持续放大或缩小，故最大指数应趋近于零。若指数持续为正，说明相邻轨迹有指数分离的趋势。观测时间有限时，接近零的小正数和小负数都可能来自估计误差。
+
+为核验这项计算，另用自适应积分器 DOP853 同时推进三个方向，定期作 QR 分解使它们重新正交。舍去前 $100$ 个时间单位，再累计 $2\,000$ 个时间单位，结果见\tabref{qr}。
+
+\begin{datatable}{qr}{$\sigma=10$ 时三个代表点的李雅普诺夫指数谱}{rrrr}
+$r$ & $\lambda_1$ & $\lambda_2$ & $\lambda_3$\\\midrule
+$0.5$ & $-0.4751$ & $-2.6667$ & $-10.5249$\\
+$28$  & $0.9033$ & $0.0004$ & $-14.5704$\\
+$350$ & $-0.0004$ & $-0.7309$ & $-12.9353$\\
+\end{datatable}
+
+雅可比矩阵的迹恒为 $-(\sigma+1+b)$。因此三个指数之和应当等于 $-41/3$。表中三组未舍入结果的和与理论值相差均小于 $2\times10^{-10}$。但在 $r=28$ 处，把计量时间从 $500$ 延长到 $2\,000$，第一项仍由 $0.9132$ 变为 $0.9033$。总和可以检验算法，单项是否稳定还要靠延长观测来判断。
+
+\subsection{运动类型的判定与复核}
+为使不同参数下的结果可比，把同一组判据用于整条参数轴和整个参数平面。分类时同时考虑轨迹形状和微扰增长率。
+
+\textbf{平衡运动。}先找离终点最近的平衡点，要求其特征值实部的最大值小于 $-10^{-6}$。计量后半段的所有样本到该点的距离须不超过 $10^{-4}$，等距抽取的 $25$ 个样本的速度大小均不超过 $2\times10^{-4}$。$r=1$ 处虽已有式\eqref{eq:energy}的理论结论，数值分类仍保留未定，以免临时改变判据。
+
+\textbf{周期运动。}在后半段依次检查 $m=1,\ldots,48$。检查 $m$ 峰返回至少需要 $8m$ 个峰。记这半段内第 $j$ 个坐标的极差为 $B_j$，令
+\[
+ B=\max_j B_j,\quad S_j=\max(B_j,0.01B,10^{-12}).
+\]
+用 $S_j$ 缩放坐标差，使三个方向可以一起比较。设 $D_n=t_{n+m}-t_n$，逐次检查位置和时间的相对偏差
+\[
+ \frac{|(P_{n+m}-P_n)_j|}{S_j},\qquad
+ \left|\frac{D_n}{T_m}-1\right| .
+\]
+若轨迹缓慢收缩，相邻两圈可能很接近，首尾却相距很远。因此还按每 $m$ 个峰分组，比较首组与末个完整组中对应峰的位置，沿用相同的尺度。三项误差的最大值记为 $E_m$。要求 $B\geq0.002$、$|\lmax|\leq0.012$，取第一个使 $E_m\leq0.0015$ 的 $m$。
+
+\textbf{混沌运动。}要求至少有 $30$ 个峰，峰高标准差不低于 $0.01S_z$，未发现可靠周期，且有效的 $E_m$ 均大于 $0.003$。全段 $\lmax$ 至少为 $0.025$，分成四个等长时段后，每段的估计值都不低于 $0.008$。这样可以排除仅在早期有较强发散的一部分轨迹。
+
+对类别交界处、证据不足或可能存在长暂态的点，将步长减至 $0.0025$，舍去 $400$、观测 $960$。必要时再取步长 $0.00125$，舍去 $800$、观测 $1\,600$。若结论仍有冲突，就记为未定。下文所称混沌均限于给定初值和观测时长。
+
+\subsection{沿参数轴的整体变化}
+固定 $\sigma=10$，在 $0\leq r\leq350$ 上每隔 $0.05$ 取一点。$7\,001$ 个点中，平衡、周期、混沌和未定依次有 $475$、$3\,236$、$3\,276$ 和 $14$ 个。
+
+\fig{full}{沿 $r$ 轴的后期峰高与最大李雅普诺夫指数}
+
+\figref{full}上图在每个 $r$ 处最多绘出后期的 $70$ 个峰，收敛时只画平衡高度。最左侧的斜线对应 $z=r-1$。进入混沌区后，同一竖线上散布的点增多。继续向右，散点又多次收拢成几支细线，同时下图中的指数回落到零附近。这样夹在混沌区内的一段周期运动称为周期窗口。
+
+为看清转变过程，在 $[13,15]$、$[20,25]$、$[145,167]$ 及 $[210,215]$ 内将间隔缩至 $0.005$，在 $[98,102]$ 内缩至 $0.001$。合并重复坐标后，共有 $17\,041$ 点。其中平衡 $1\,517$ 点，周期 $8\,088$ 点，混沌 $7\,339$ 点，未定 $97$ 点。加密区的每个点代表的区间更短，因此这些点数只用来说明样本构成。
+
+\subsection{同宿轨道附近的回程}
+在 $13\leq r\leq15$ 的 $401$ 个采样点上，主初值出发的轨迹最终都趋向平衡。然而教材在 $r\approx13.926$ 处讨论了原点的同宿分岔\src{book}。同宿轨道离开鞍点附近，绕行后又回到同一鞍点，向过去和未来无限延伸时都趋于这个点。
+
+为观察这一变化，需跟踪从原点附近离开的轨迹。沿不稳定特征方向施加微小扰动，记录它绕行后向下穿过水平截面的坐标，再将坐标按原点的特征向量分解。若回程从稳定流形的一侧移到另一侧，轨迹随后离开原点的方向会随之改变。
+
+在截面 $z=0.5$ 上，$r$ 从 $13.926$ 增至 $13.927$ 时，不稳定分量由 $0.11882$ 变为 $-0.09413$。分别取两种扰动量级 $10^{-4}$、$10^{-6}$ 和三个截面高度 $1$、$0.5$、$0.1$，得到的变号位置均约为 $13.92656$。有限截面上的变号给出了同宿参数的数值估计。仅按主轨迹的最终类别作图，便看不到这次回程的变化。
+
+\subsection{暂态混沌与不同初值的结局}
+轨迹有时会在两翼之间不规则穿行许久，最终却停在一侧的平衡点附近，这称为暂态混沌\src{yorke}。\figref{transient}上图取 $r=21$。前 $50$ 个时间单位内，从 $(6,-12,10)$ 出发时 $x$ 变号 $25$ 次，从 $(6,6,18)$ 出发时一次也没有变号。两条轨迹最终都趋向平衡。
+
+\fig{transient}{初值对暂态的影响及两种步长下的收敛过程}
+
+在 $23.00\leq r\leq24.10$ 上每隔 $0.01$ 取一点，用步长 $0.005$ 和 $0.0025$ 分别积分至 $t=12\,000$。在 $111$ 个点中有 $4$ 个点的后期类别仍不一致。\figref{transient}下图以 $r=23.79$ 为例，纵轴是轨迹到最近非零平衡点的距离。较大步长下，约从 $t=1\,700$ 起距离持续衰减。步长减半后，直到观测结束仍有不规则振荡。
+
+在 $r=23.91$ 处，较大步长下轨迹约到 $t=6\,777$ 才进入平衡点的微小邻域。舍去前 $2\,000$ 个时间单位，余下全段的指数为 $0.3153$，仅取最后 $1\,000$ 个时间单位却降为 $-0.0251$。前期累积的伸长足以掩盖末期收缩。为保留这种不确定性，实验对 $23.79\leq r<24.06$ 的采样点暂缓定类。
+
+另一种现象出现在 $r=24.4$。此时 $r$ 比式\eqref{eq:hopf}的失稳值低约 $0.34$，$C_\pm$ 处特征值实部的最大值为 $-0.01023$。统一取步长 $0.0025$，舍去 $800$、观测 $1\,600$，仅改变初值，得到\tabref{initial}。
+
+\begin{datatable}{initial}{$r=24.4$ 时初值对后期运动的影响}{lrc}
+初始状态 & $\lmax$ & 后期运动\\\midrule
+$(1,1,1)$ & $0.7975$ & 混沌\\
+$(0,1,0)$ & $0.8101$ & 混沌\\
+$(8,8,25)$ & $-0.0101$ & 趋向 $C_+$\\
+$C_-+(0.1,0,0)$ & $-0.0102$ & 趋向 $C_-$\\
+\end{datatable}
+
+后两行的指数与线性化结果吻合。第一行从远处出发，把观测延长到 $6\,000$ 个时间单位后，指数仍为 $0.7917$。两组结果支持稳定平衡与混沌运动共存的解释，有限时长仍难完全排除更长的暂态。
+
+\subsection{窄周期窗口中的倍周期}
+将\figref{full}中 $r=100$ 附近的部分放大，得到\figref{narrow}。从右向左看，密集的散点在进入窗口后分为三支。继续减小 $r$，每支又分成相邻的两支。用式\eqref{eq:period}测量一周的时间，便可判断分支数增加时周期是否也加倍。
+
+\fig{narrow}{$98\leq r\leq102$ 内的峰高分支与最大指数}
+
+\begin{datatable}{doubling}{沿 $r$ 减小方向的周期点列与代表点的周期}{lrrrr}
+采样范围 & 点数 & $m$ & 代表 $r$ & $T_m$\\\midrule
+$99.979$～$100.794$ & 816 & 3 & 100 & 1.0994\\
+$99.626$～$99.978$ & 353 & 6 & 99.75 & 2.2020\\
+$99.544$～$99.625$ & 82 & 12 & 99.6 & 4.4079\\
+$99.526$～$99.543$ & 18 & 24 & 99.535 & 8.8191\\
+$99.525$ & 1 & 48 & 99.525 & 17.6391\\
+\end{datatable}
+
+\tabref{doubling}中峰数由 $3$ 依次加倍至 $48$，每一行的周期也接近上一行的两倍。五行共 $1\,270$ 个连续周期点，指的是 $1\,270$ 个不同的 $r$ 值。最左端仅一个点通过了 $48$ 峰检验，紧邻两端的 $99.524$ 和 $100.795$ 都未定。由此可以确认观测到的加倍次序，精确的分岔位置仍受采样间隔限制。
+
+在另一段窗口，依次取 $r=150$、$148$、$147$、$146.84$，返回峰数分别为 $4$、$8$、$16$、$32$，相应周期约为 $1.19$、$2.40$、$4.82$、$9.65$。两处窗口起始峰数不同，但周期随分支增加而成倍增长的特征相同。
+
+\subsection{阵发性混沌与噪声周期性}
+刚越过四峰窗口的右端，峰高序列仍会保留原来的节奏。\figref{rhythm}给出三条轨迹各自连续的 $80$ 个峰。上图的两条水平点列对应前文讨论的四峰返回。中图看似也有相同的重复片段，但规律会突然中断。
+
+\fig[.9]{rhythm}{从上至下为周期运动、阵发性混沌和噪声周期性}
+
+在 $r=166.3$ 处，把相隔四峰的三维距离除以轨迹包围盒的对角线长，暂以小于 $0.025$ 为一次近返。在 $960$ 个时间单位内，有 $74$ 段连续近返至少八次的片段，另有 $25.17\%$ 的距离超过 $0.2$。规则振荡与突然偏离交替出现，这就是阵发性混沌。
+
+在 $r=212$ 处，高峰与低峰交替出现，两组内部的高度却一直在变。隔两峰的时间间隔，其标准差为均值的 $4.07\%$。教材称这种现象为噪声周期性\src{book}，这里未给方程加入随机噪声。两例的最大指数分别约为 $1.15$ 和 $0.74$，表明外观相当规则的振荡也可以伴随持续的扰动增长。
+
+\subsection{大参数下的周期运动与极限近似}
+在等距网格上，从 $215.40$ 到 $350$ 的 $2\,693$ 个点均呈周期运动，返回峰数由 $32$ 逐级降至 $2$。到 $r=350$ 时相邻峰几乎等高，$x$ 却在约 $\pm49.41$ 之间交替，完整周期约为 $0.38849$。
+
+为单独检验第 2 节的极限近似，改用相同的缩放初值 $(0.5,1,0)$，比较式\eqref{eq:fast}与其极限解。在 $0\leq s\leq10$ 内，$r$ 依次取 $10^6$、$10^8$、$10^{10}$ 时，两条轨迹的最大距离分别为 $0.7293$、$0.0714$、$0.0071$，随 $\varepsilon$ 缩小约一个数量级。
+
+固定 $r=10^8$，把比较区间延长到 $s=50$，最大距离就增至 $1.5846$。极限系统具有式\eqref{eq:invs}的守恒量，而原系统的相空间体积仍在收缩。短时间近似能解释规则振荡的来源，无法据此断言有限参数下的所有轨迹都趋向同一周期轨道。
+
+\subsection{参数平面上的失稳曲线}
+下面放开 $\sigma$。先考察式\eqref{eq:hopf}给出的失稳曲线。令 $d=b+1$、$k=2b+4$，作多项式除法并求导，可得
+\begin{equation}\label{eq:minimum}
+ \begin{aligned}
+ \rh&=\sigma+k+\frac{dk}{\sigma-d},\\
+ \frac{\dif\rh}{\dif\sigma}&=1-\frac{dk}{(\sigma-d)^2}.
+ \end{aligned}
+\end{equation}
+当 $\sigma$ 从 $6$ 增至 $16$ 时，非零平衡点的稳定范围先缩小后扩大。在 $\sigma=d+\sqrt{dk}\approx9.51664$ 处，$\rh$ 取得极小值 $24.69995$。前面取的 $\sigma=10$ 恰好在最低点附近。
+
+取 $\sigma$ 的间隔为 $0.25$，共 $41$ 列。每列沿 $r$ 轴等距取 $7\,001$ 点，不加入单参数实验的局部加密点。共 $287\,041$ 个坐标，其中平衡 $20\,333$ 点、周期 $107\,093$ 点、混沌 $158\,948$ 点、未定 $667$ 点。两次扫描在 $\sigma=10$ 的公共坐标上，初算类别与指数逐点一致。加入相邻列的信息后，有 $5$ 点经复核转为未定。
+
+\fig[.9]{plane}{参数平面上的运动类型及失稳曲线附近的放大图}
+
+\figref{plane}下图黑线给出 $\rh$。在它下方共有 $1\,024$ 点呈混沌。以 $r=24.4$ 为例，这一水平线低于整条失稳曲线，主初值却在 $\sigma=7.25$ 至 $11.50$ 的连续 $18$ 列均呈混沌。\tabref{initial}中不同初值的对照表明，平衡点在局部吸引轨迹的同时，从远处出发的轨迹仍可能在两翼间持续振荡。
+
+\subsection{沿两个方向穿过周期带}
+\figref{plane}上图中的蓝色条带大都向右上方倾斜。为比较相邻列，把同一列内峰数相同、采样连续的周期点归为一段，遇到未定点就断开。\tabref{bands}列出经过 $r=100$ 附近的三峰带，以及各列最长的四峰段。
+
+\begin{datatable}{bands}{主网格上周期段的首末采样值}{rcc}
+$\sigma$ & 三峰段 & 最长四峰段\\\midrule
+9.50 & $93.15$～$93.85$ & $138.60$～$155.20$\\
+9.75 & $96.55$～$97.25$ & $143.45$～$160.55$\\
+10.00 & $100.00$～$100.75$ & $148.45$～$166.05$\\
+10.25 & $103.60$～$104.40$ & $153.60$～$171.65$\\
+12.00 & $131.55$～$132.70$ & $193.10$～$214.70$\\
+\end{datatable}
+
+当 $\sigma$ 从 $10$ 增至 $10.25$，三峰段中点由 $100.375$ 移到 $104.000$，位移为 $3.625$。两列中三峰段的采样跨度仅为 $0.75$ 和 $0.80$。若在后一列只检查 $r=100$ 附近，就会错过已经上移的周期段。在 $\sigma=10$ 这一列，三峰段只占\tabref{doubling}中窗口的一部分。主网格的间隔为 $0.05$，细网格为 $0.001$，故两表所列三峰段的首末值略有差异。
+
+高参数区也随 $\sigma$ 改变。从 $r=350$ 沿各列向下统计连续周期点，当 $\sigma$ 取 $8$、$10$、$12$ 时，下端依次为 $152.40$、$215.40$、$295.20$。当 $\sigma\geq13.25$ 时，各采样列在 $r=350$ 处已呈混沌。
+
+\fig{band}{三峰周期带及固定 $r=100$ 的精细截线}
+
+沿\figref{band}上图的水平虚线固定 $r=100$，把 $\sigma$ 的间隔缩至 $0.001$，从 $9.9$ 算到 $10.1$，用两个步长分别核验。下图中，$9.945$ 至 $10.001$ 有 $57$ 个三峰点，之后依次有 $25$ 个六峰点和 $6$ 个十二峰点。到 $10.033$ 出现二十四峰，下一点未定。
+
+可见，固定 $\sigma$ 减小 $r$ 和固定 $r$ 增大 $\sigma$，都能在斜带的一侧观察到峰数加倍。三峰段在 $\sigma$ 方向只跨 $0.056$，比主网格列距 $0.25$ 小得多。这条细截线只用于检验分辨率，未补入后续预测的训练样本。
+
+\section{运动类型与最大指数的预测}
+\subsection{预测目标与检验方法}
+前面的数值实验给出了每个参数点的运动类型和最大指数。现在假定一部分点尚未计算，只向模型提供 $r$ 或 $(\sigma,r)$，分别预测这两项结果。分类须在平衡、周期、混沌中选出一类，回归则输出最大指数的估计值。两项任务都不使用待测轨迹的峰高、峰数或其他实测特征。
+
+剔除未定点后，单参数和双参数实验分别有 $16\,944$ 和 $286\,374$ 个样本。每组样本都按两种方式检验。随机抽点时，在每一类内把样本随机分成五组，测试点附近通常还留有训练点。整段或整块留出时，按位置分成五组，测试区域外再隔开一圈，检验缺少近邻时的预测能力\src{roberts}。
+
+每种划分都轮流取一组作外层测试，其余四组在去除隔离带后轮流作内层验证，内层沿用相同的空间隔离规则。模型设置只用内层结果选定，再用本轮全部可用训练点重新拟合，对外层测试组预测。五轮合并后，每个已定点恰好被测试一次。
+
+设某类的查准率为 $P$，即预测为该类的点中有多少确实属于该类。召回率 $R$ 则表示该类真实样本中有多少被识别出来。分类按三类 $F_1$ 的等权平均值选优，回归按平均绝对误差选优。设测试样本数为 $n$，测得的指数和预测值分别为 $y_i$、$\hat y_i$，则
+\[
+ F_1=\frac{2PR}{P+R},\quad
+ \MAE=\frac1n\sum_{i=1}^{n}|y_i-\hat y_i| .
+\]
+最终比较时，同时报告全域准确率和窗口内周期点的找回数，以免混沌区的大量正确预测掩盖对周期运动的漏判。
+
+\subsection{对照方法与模型选择}
+最近点法直接沿用最近训练样本的类别。单参数下用两侧已知点作线性插值来估计指数。双参数下按两轴量程缩放距离，取
+\[
+ D^2=\left(\frac{\Delta\sigma}{10}\right)^2+
+     \left(\frac{\Delta r}{350}\right)^2 .
+\]
+分类按 $D$ 查找最近点，回归取最近四点，以 $1/D^2$ 为权重计算指数的加权平均。
+
+随机森林\src{breiman}对训练样本反复抽样，每棵树按参数阈值逐层划分区域。分类平均各棵树的类别概率，回归平均各棵树的预测值。两种森林均用 $160$ 棵树。叶节点所需的最少样本数越小，划分可以越细。单参数时在 $1,4,16$ 中选择，双参数时在 $1,8$ 中选择。
+
+支持向量机（SVM）\src{cortes}用高斯核衡量样本间的相似性，按类别两两比较后投票，惩罚系数固定为 $10$。单参数时核函数为
+\[
+ K(r,r')=\exp\left[-\frac{(r-r')^2}{2s^2}\right],
+\]
+其中 $s$ 取 $0.1$、$0.5$ 或 $2$。双参数时用每次拟合的训练集均值和标准差分别标准化两轴，记标准化后的两个点为 $\vect u,\vect v$，取
+\[
+ K(\vect u,\vect v)=\exp(-\gamma\|\vect u-\vect v\|^2).
+\]
+$\gamma$ 取 $1$、$10$ 或 $50$。双参数分类时，森林和 SVM 还比较类别等权及按频数反比加权两种设置。
+
+\subsection{单参数下测试段宽度的影响}
+取段宽 $w=1,2,5$ 分别检验。以 $jw$ 为中心的测试段为
+\[
+ I_j=[(j-1/2)w,(j+1/2)w),\quad j\in\mathbb Z .
+\]
+按 $j$ 除以 $5$ 的余数分组，在每个测试段两侧各隔离 $0.1$。\tabref{one}中准确率和回归误差针对全域，找回数则只统计\tabref{doubling}中的 $1\,270$ 个周期点。
+
+\begin{datatable}{one}{单参数全域预测与窄窗口内的周期找回数}{lrrrr}
+划分 & 森林准确率 & 森林找回 & SVM 找回 & 森林 $\MAE$\\\midrule
+随机抽点 & $99.30\%$ & 1270 & 1270 & 0.0218\\
+段宽 1 & $91.15\%$ & 794 & 1123 & 0.0909\\
+段宽 2 & $88.78\%$ & 0 & 0 & 0.2383\\
+段宽 5 & $86.56\%$ & 0 & 0 & 0.2698\\
+\end{datatable}
+
+段宽为 $1$ 时，中心测试段是 $[99.5,100.5)$，隔离带右侧仍有同一窗口的周期样本。森林漏掉的是从 $99.525$ 至 $100.000$ 的 $476$ 点。段宽增至 $2$ 后，$[99,101)$ 覆盖了整个窗口，两侧最近的训练样本都呈混沌。此时连最近点法也未能找回一个周期点。
+
+这一窗口在加密区内占有较多样本。段宽为 $2$ 时，森林共错分 $1\,901$ 点，其中 $1\,270$ 点来自该窗口，占 $66.81\%$。若只在原来间隔为 $0.05$ 的 $6\,987$ 个已定点上统计同一批预测，准确率为 $96.41\%$。可见，窄窗口对总误差的贡献还取决于如何采样。
+
+\fig{regression}{随机抽点与整段留出时的指数预测，灰带含隔离带}
+
+\figref{regression}上图中，回归森林能随实测指数一起降到零附近。下图中，窗口两侧的正指数被延伸到窗口内，窗口内的平均绝对误差达 $1.3136$。全域误差为 $0.2383$，高于线性插值的 $0.2168$。因此，整段留出造成的周期漏判在连续量的预测中也有对应表现。
+
+\subsection{双参数下的整块检验}
+矩形测试块沿 $\sigma$ 轴宽 $1.25$，沿 $r$ 轴高 $25$，中心为 $(10+1.25i,100+25j)$，其中 $i,j$ 为整数。按 $i+2j$ 除以 $5$ 的余数分组，沿两轴向块外分别隔离 $0.5$ 和 $5$。
+
+\fig{split}{中心测试块及隔离带，星号为 $(10,100)$}
+
+以\figref{split}中的星号为例，随机抽点时同列最近训练点在 $r=99.95$，也呈周期运动。整块留出时，虚线框内都没有训练点。同列最近的两点退至 $82.45$ 和 $117.55$，均呈混沌。四近邻预测的指数由 $-0.0002$ 变为 $1.5807$，该点的数值复核值约为 $-0.0010$。
+
+\begin{datatable}{two}{双参数分类准确率与整块留出时的周期识别}{lrrrr}
+方法 & 随机抽点 & 整块留出 & 周期找回 & 周期误报\\\midrule
+最近点 & $98.91\%$ & $87.74\%$ & 90260 & 17555\\
+随机森林 & $98.96\%$ & $87.83\%$ & 89313 & 16473\\
+SVM & $97.52\%$ & $88.94\%$ & 87568 & 11560\\
+\end{datatable}
+
+\tabref{two}中，整块留出时 SVM 的总体准确率最高。但在 $107\,093$ 个周期点中，它比最近点法少找回 $2\,692$ 点，同时少把 $5\,995$ 个非周期点误报为周期。若希望尽量发现周期窗口，就需要把漏判和误报分开考虑。
+
+划分方式也改变了模型选择。随机抽点时，五轮 SVM 都选中 $\gamma=50$。整块留出时，四轮选中 $1$，一轮选中 $10$。较小的 $\gamma$ 使相似性随距离衰减得更慢，在缺少近邻时有利于利用远处的信息，但也容易忽略较窄的条带。
+
+\subsection{边界附近的误判}
+合并五轮测试后，若某点附近存在类别不同的已定点，且两者满足 $|\Delta\sigma|\leq0.25$、$|\Delta r|\leq1$，就把该点记为近边界点。此标记只用于事后分析。整块检验中，SVM 在其余区域的准确率为 $96.24\%$，在边界附近降为 $78.67\%$。近边界的 $22\,697$ 个周期点中，仅找回 $8\,056$ 个，召回率为 $35.49\%$。
+
+再把范围缩至 $9\leq\sigma\leq11$、$93\leq r\leq107$。\figref{hidden}左图为数值积分给出的类别，中图和右图为同一组坐标上的两种预测。随机抽点时，随机森林仍能识别几段蓝色细带。整块留出时，蓝色完全消失。
+
+\fig{hidden}{窄窗口附近的数值分类与随机森林预测}
+
+\begin{datatable}{local}{局部区域内 $242$ 个周期点的找回情况}{lrrr}
+方法 & 随机找回 & 整块找回 & 整块准确率\\\midrule
+最近点 & 211 & 0 & $90.40\%$\\
+随机森林 & 203 & 0 & $90.40\%$\\
+SVM & 0 & 0 & $90.40\%$\\
+\end{datatable}
+
+这一区域有 $2\,280$ 个混沌点和 $242$ 个周期点。整块留出时，三种方法都把全部已定点判为混沌。因此\tabref{local}最后一列和周期召回率分别为
+\[
+ \frac{2\,280}{2\,522}\approx90.40\%,\qquad
+ \frac{0}{242}=0 .
+\]
+即使完全漏掉周期带，总体准确率也能达到九成。这里的 $242$ 个点来自平面上的多列，和单参数细网格中的 $1\,270$ 个点分属两套样本。
+
+四近邻和回归森林的全域平均绝对误差从随机抽点时的 $0.0355$、$0.0376$ 增到整块留出时的 $0.3711$、$0.3767$。只看上述区域内的 $63$ 个三峰点，整块误差进一步升至 $1.4902$、$1.4912$。全域平均同样低估了模型在窄带内的回归误差。
+
+\subsection{独立新点的检验}
+最后另取与原网格错开的坐标，用两种步长独立积分确定类别。单参数按段宽 $2$、双参数按整块划分，在各自主样本上用五折验证重新选参，再用全部已定主样本拟合最终模型。新点不参与选参或训练。
+
+
+单参数共取 $780$ 个新点，其中全域均匀分布的 $700$ 点均可评分，窗口附近另取的 $80$ 点有 $1$ 点未定。随机森林分别答对 $697/700$ 和 $79/79$。窗口附近原网格间隔仅 $0.001$，重新使用全部训练样本后，新点两侧又有了很近的已知点。
+
+双参数在全域和窗口附近分别取 $1\,400$ 和 $800$ 个新点，各有一点未定。\tabref{fresh}中，全域 $1\,399$ 个已定点含 $543$ 个周期点，局部 $799$ 个已定点含 $80$ 个周期点。
+
+\Needspace{8\baselineskip}
+\begin{datatable}{fresh}{双参数独立新点中分类正确及周期找回的点数}{lrrrr}
+方法 & 全域正确 & 全域找回 & 局部正确 & 局部找回\\\midrule
+最近点 & 1295 & 488 & 689 & 28\\
+随机森林 & 1303 & 488 & 704 & 25\\
+SVM & 1303 & 461 & 719 & 0\\
+\end{datatable}
+
+全域预测中，森林和 SVM答对的总数相同，森林比 SVM 多找回 $27$ 个周期点。局部预测中，SVM 判对全部 $719$ 个混沌点，却漏掉所有周期点。
+
+新点 $(10.025,100.175)$ 经两种步长核验均为六峰周期。最近点 $(10,100.15)$ 为三峰周期。沿用最近点的类别能判对周期运动，照搬它的峰数却会出错。
+
+到最近训练点的距离 $D$ 的中位数，随机抽点为 $0.000143$，局部和全域新点分别为 $0.0075$ 和 $0.0125$，整块留出为 $0.0323$。格间新点周围仍有已知列，检验整片空白区域的预测能力需要另作分块测试。
+
+\Needspace{10\baselineskip}
+\titleformat{\section}{\hei\bfseries\fontsize{9bp}{18bp}\selectfont}{}{0pt}{}
+\section*{结束语}
+本文先分析平衡点的稳定性，再沿 $r$ 轴复现同宿回程、暂态混沌、倍周期及阵发性混沌，最后将扫描和预测扩展到 $(\sigma,r)$ 平面。平衡点的失稳曲线刻画了局部微扰的变化。对远处的轨迹，还须考察回程和暂态。
+
+沿 $r$ 轴看到的窄窗口，在平面上延伸成倾斜的周期带。相邻两列间，周期带的位移可达自身宽度的数倍。整段或整块缺少样本时，模型可能把两侧的混沌判定延伸到整个窗口。评价预测效果时，应同时报告采样间距、测试区域大小和周期点召回率。
+
+本文只对一个初值作了全域扫描，网格之间还可能存在更窄的窗口。下一步可用前两列测得的中点推算下一列的窗口位置，沿两侧加密以定位边界，同时保留少量全域采样以发现新窗口。在积分次数相同的条件下，用独立细截线比较这种方法与均匀加密找回的窗口数及端点偏差。
+
+\makeatletter\if@firstcolumn\newpage\fi\makeatother
+\begingroup
+\titleformat{\section}{\centering\hei\bfseries\fontsize{9bp}{15bp}\selectfont}{}{0pt}{}
+\fontsize{9bp}{12bp}\selectfont
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3bp}\setlength{\parskip}{0pt}
+\raggedright
+\bibitem{lorenz} Lorenz E N. Deterministic nonperiodic flow[J]. Journal of the Atmospheric Sciences, 1963, 20(2): 130--141.
+\bibitem{book} 斯托加茨. 非线性动力学与混沌[M]. 原书第2版. 孙梅，汪小帆，译. 北京：机械工业出版社，2017：315--348，356--359.
+\bibitem{benettin} Benettin G, Galgani L, Giorgilli A, et al. Lyapunov characteristic exponents for smooth dynamical systems and for Hamiltonian systems. A method for computing all of them. Part 2: Numerical application[J]. Meccanica, 1980, 15: 21--30.
+\bibitem{yorke} Yorke J A, Yorke E D. Metastable chaos: The transition to sustained chaotic behavior in the Lorenz model[J]. Journal of Statistical Physics, 1979, 21: 263--277.
+\bibitem{roberts} Roberts D R, Bahn V, Ciuti S, et al. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure[J]. Ecography, 2017, 40: 913--929.
+\bibitem{breiman} Breiman L. Random forests[J]. Machine Learning, 2001, 45: 5--32.
+\bibitem{cortes} Cortes C, Vapnik V. Support-vector networks[J]. Machine Learning, 1995, 20: 273--297.
+\end{thebibliography}
+\endgroup
+
+\par\noindent{\color[HTML]{C00000}\textbf{联系电话：13076049980}\PhoneNumber\par
+\noindent\textbf{邮箱：3180623989@qq.com}\EmailAddress\par}
+\end{document}

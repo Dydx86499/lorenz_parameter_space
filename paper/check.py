@@ -62,7 +62,7 @@ for m,row,win in zip(['nearest','rf','svm'],tables[5],tables[6]):
     assert win[3]==f"{q.loc['spatial','zoom',m].accuracy*100:.2f}%"
     assert q.loc['spatial','zoom',m].missed==242 and q.loc['spatial','three',m].missed==63
 print('All 7 tables checked against source rows. Counts, overlapping coordinates and local misses verified.')
-text=subprocess.check_output(['pdftotext','-layout','main.pdf','-'],text=True)
+text=subprocess.check_output(['pdftotext','-layout','archive/word/main.pdf','-'],text=True)
 pages=text.strip().split('\f')
 assert len(pages)==10
 for i,g in enumerate(pages,1):
@@ -70,7 +70,7 @@ for i,g in enumerate(pages,1):
     assert '2026年动力系统课程论文' in t and t.endswith(str(i)) and '�' not in t and '□' not in t
 assert '参考文献' in pages[-1] and '结束语' in pages[-1]
 assert all(x in text for x in ['287041','286374','16944','90.40%','88.94%','3.625','10.033','1.5807'])
-fonts=subprocess.check_output(['pdffonts','main.pdf'],text=True).splitlines()[2:]
+fonts=subprocess.check_output(['pdffonts','archive/word/main.pdf'],text=True).splitlines()[2:]
 assert all(i.split()[-5]=='yes' for i in fonts)
 print('10 PDF pages, continuous page numbers, all fonts embedded. References and conclusion on page 10.')
 from math_layout import M,W,canonical,blocks,TOKENS,ismath
